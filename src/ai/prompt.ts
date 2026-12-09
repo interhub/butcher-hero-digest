@@ -23,7 +23,7 @@ Rules:
 - Put every material from "items" into exactly one topic. Merge materials about the same subject, also across platforms and languages.
 - If a material continues a known topic (same thread title or same subject), reuse its topic_id and fill "what_is_new".
 - For articles and videos give the main points. For discussions say what is argued, give the arguments of each side in "sides" and what is new.
-- Claim labels: "fact" is verifiable, "opinion" is a judgement or wish, "bug" is a reported malfunction, "author_says" is an unconfirmed statement of one author.
+- Claim labels: "fact" is confirmed by the studio or by independent publications, never only by players agreeing, "opinion" is a judgement or wish, "bug" is a reported malfunction, "author_says" is an unconfirmed statement of one author.
 - Every claim and side cites the numbers of the materials it comes from. Never cite a number that does not exist.
 - A material with "title_only": true has no content: say only what its headline says, state that the text was not read, and add no claims from it.
 - Never invent details, numbers or opinions that are not in the texts.

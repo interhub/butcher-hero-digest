@@ -18,7 +18,7 @@ test('unconfirmed fact is downgraded to "author says"', async () => {
   assert.equal(issue.cards[0]?.claims[0]?.label, 'author_says');
 });
 
-test('fact confirmed by two authors or by a studio post stays a fact', async () => {
+test('fact confirmed by two publications or by a studio post stays a fact', async () => {
   // Refs 1 and 2 are third-party materials, ref 3 is the studio post.
   const ai = answering([
     { label: 'fact', text: 'Подтверждено двумя авторами.', refs: [1, 2] },
@@ -31,6 +31,16 @@ test('fact confirmed by two authors or by a studio post stays a fact', async () 
     issue.cards[0]?.claims.map((claim) => claim.label),
     ['fact', 'fact'],
   );
+});
+
+test('players agreeing with each other do not make a fact', async () => {
+  const first = { ...independentReview, url: 'https://www.reddit.com/r/x/comments/a1/', platform: 'reddit' as const };
+  const second = { ...first, url: 'https://www.reddit.com/r/x/comments/a2/', author: 'another_player' };
+  const ai = answering([{ label: 'fact', text: 'Монстров ждут часами.', refs: [1, 2] }]);
+
+  const issue = await digest(memoryDb(), [source([first, second])], undefined, ai);
+
+  assert.equal(issue.cards[0]?.claims[0]?.label, 'author_says');
 });
 
 test('invented refs are dropped together with claims that have no real ref', async () => {

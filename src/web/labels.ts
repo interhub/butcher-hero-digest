@@ -19,10 +19,10 @@ export const PLATFORM_NAMES: Record<Platform, string> = {
 
 /** Order in which claims are grouped: checked facts first, then everything unconfirmed. */
 export const CLAIM_GROUPS: { label: ClaimLabel; stamp: string; note: string }[] = [
-  { label: 'fact', stamp: 'ФАКТ', note: 'подтверждено студией или двумя авторами' },
+  { label: 'fact', stamp: 'ФАКТ', note: 'подтверждено студией или двумя независимыми публикациями' },
   { label: 'bug', stamp: 'БАГ', note: 'сообщают об ошибке' },
   { label: 'opinion', stamp: 'МНЕНИЕ', note: 'оценка автора' },
-  { label: 'author_says', stamp: 'СО СЛОВ АВТОРА', note: 'других подтверждений нет' },
+  { label: 'author_says', stamp: 'СО СЛОВ АВТОРА', note: 'студия это не подтверждала' },
 ];
 
 export const REASON_NAMES: Record<ExclusionReason, string> = {

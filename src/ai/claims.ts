@@ -11,11 +11,15 @@ export function resolveRefs(refs: number[], urlByRef: Map<number, string>): stri
   return [...new Set(refs.flatMap((ref) => urlByRef.get(ref) ?? []))];
 }
 
-/** A fact needs a studio post or two different authors, otherwise it is only what an author says. */
+/** Messages and reviews written by players show what people say, not what is confirmed. */
+const PLAYER_MESSAGE = /^https?:\/\/([a-z0-9-]+\.)*(reddit\.com|redd\.it|x\.com|twitter\.com|apps\.apple\.com)\//i;
+
+/** A fact needs a studio post or two independent publications, otherwise it is only what an author says. */
 export function checkedLabel(label: ClaimLabel, refs: string[], facts: RefFacts): ClaimLabel {
   if (label !== 'fact') return label;
   if (refs.some((url) => facts.officialUrls.has(url))) return 'fact';
-  const authors = new Set(refs.map((url) => facts.authorByUrl.get(url)?.toLowerCase()).filter(Boolean));
+  const publications = refs.filter((url) => !PLAYER_MESSAGE.test(url));
+  const authors = new Set(publications.map((url) => facts.authorByUrl.get(url)?.toLowerCase()).filter(Boolean));
   return authors.size >= 2 ? 'fact' : 'author_says';
 }
 
