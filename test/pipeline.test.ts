@@ -97,7 +97,7 @@ test('card with only a title is flagged', async () => {
 });
 
 test('fixture adapter reads stored items', async () => {
-  const adapter = createFixtureAdapter({ id: 'demo', title: 'Demo', file: 'demo/items.json' });
+  const adapter = createFixtureAdapter({ id: 'demo', title: 'Demo', file: 'demo/day1.json' });
 
   const items = await adapter.fetch();
 

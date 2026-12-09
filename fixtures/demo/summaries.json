@@ -1,15 +1,603 @@
 [
   {
-    "title_ru": "Почему игроки спорят о сложности Башни",
-    "summary_ru": "Игрок пишет, что сложность в Башне резко растёт и прокачка перестаёт помогать.",
+    "title_ru": "Стоит ли играть без доната: игроки спорят",
+    "summary_ru": "Новичок на 4-м острове спрашивает, нужно ли платить, чтобы продвигаться. Часть игроков отвечает, что игра долгая, но проходима без денег; один называет её ловушкой уже вложенных денег.",
     "kind": "discussion",
-    "urls": ["https://www.reddit.com/r/ButcherHero_HooknChew/comments/demo001/tower_difficulty/"],
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6292jfj6/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19ts1jwiitbvk/"
+    ],
+    "sides": [
+      {
+        "position": "Можно играть без доната",
+        "arguments": [
+          "Это медленный гринд, платить не обязательно",
+          "За 2,5 недели без платежей реально дойти до 9-го острова: сильных врагов тянут к фонтану лечения",
+          "Деньги только ускоряют прогресс"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6292jfj6/",
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/",
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19ts1jwiitbvk/"
+        ]
+      },
+      {
+        "position": "Игра подталкивает платить всё больше",
+        "arguments": [
+          "В начале 10 долларов дают большой скачок, дальше такой же прирост стоит вдвое дороже"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "Игрок за 2,5 недели без платежей дошёл до 9-го острова.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Это ловушка уже вложенных денег, как во многих условно бесплатных играх.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Долгое ожидание монстров: частая жалоба",
+    "summary_ru": "В отзывах App Store и на Reddit жалуются: после зачистки монстров их приходится ждать часами, и играть становится нечем.",
+    "kind": "discussion",
+    "urls": [
+      "https://apps.apple.com/us/app/id6757722046?see-all=reviews&reviewId=14882962388",
+      "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&reviewId=14884531590",
+      "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&reviewId=14880511430",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ye7nhw/_/19tr52icddiv8/"
+    ],
+    "claims": [
+      {
+        "label": "fact",
+        "text": "Повторного появления монстров игроки ждут часами.",
+        "urls": [
+          "https://apps.apple.com/us/app/id6757722046?see-all=reviews&reviewId=14882962388",
+          "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&reviewId=14880511430"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Нужен способ ускорить появление монстров, хотя бы за просмотр рекламы.",
+        "urls": [
+          "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&reviewId=14884531590"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Игра всё больше переходит к схеме «плати, чтобы побеждать».",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ye7nhw/_/19tr52icddiv8/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "На что тратить самоцветы",
+    "summary_ru": "Игрок накопил самоцветы и спрашивает, какие характеристики купить. Отвечающие советуют не покупать характеристики, а копить на мифический аксессуар.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/"
+    ],
+    "claims": [
+      {
+        "label": "fact",
+        "text": "Мифический аксессуар можно купить за 3000 самоцветов во время ежедневного события.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/",
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Покупать характеристики за самоцветы невыгодно.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/",
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Сначала стоит взять Crystal Jar или Gem Ring.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/",
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Фарм на слишком сложных островах",
+    "summary_ru": "Check-App и Game Hydro советуют добывать улучшения там, куда герой ещё не дорос: так развитие идёт заметно быстрее.",
+    "kind": "guide",
+    "urls": [
+      "https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/",
+      "https://www.youtube.com/watch?v=jnLfdabB4Ek"
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "Деревья на сложных островах имеют много здоровья, но не атакуют: их выгодно бить.",
+        "urls": [
+          "https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/"
+        ]
+      },
+      {
+        "label": "author_says",
+        "text": "Отдельные деревья на 10-м острове дают около 600-700 здоровья, 50 защиты или 12 регенерации.",
+        "urls": [
+          "https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Против мини-боссов помогает копьё: два удара и отход.",
+        "urls": [
+          "https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Разбор huxiu: за счёт чего растёт Butcher Hero",
+    "summary_ru": "Китайское издание huxiu разбирает рост игры: механика «подцепить крюком и съесть», 17 островов с постоянными точками монстров, лиги и временные события.",
+    "kind": "article",
+    "urls": [
+      "https://m.huxiu.com/article/4911608.html"
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "По оценке сервиса Diandian за 30 дней: около 1,75 млн загрузок и 16,28 млн долларов выручки.",
+        "urls": [
+          "https://m.huxiu.com/article/4911608.html"
+        ]
+      },
+      {
+        "label": "author_says",
+        "text": "Реклама только за награду, без принудительных вставок.",
+        "urls": [
+          "https://m.huxiu.com/article/4911608.html"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Долгое ожидание монстров, местами 20 часов и больше, давит на бесплатных игроков и вызывает плохие отзывы в Google Play.",
+        "urls": [
+          "https://m.huxiu.com/article/4911608.html"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Гайд ViRoMax по Башне боссов",
+    "summary_ru": "Видео по очереди разбирает боссов Башни: сборки и тактику против Краба, Гидры, Викингов, Короля вампиров и Лича. Пересказ по таймкодам из описания.",
+    "kind": "video",
+    "urls": [
+      "https://www.youtube.com/watch?v=eTco-uyFoG4"
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "Против Краба на 10-м этаже нужна сборка с токсичным молотом.",
+        "urls": [
+          "https://www.youtube.com/watch?v=eTco-uyFoG4"
+        ]
+      },
+      {
+        "label": "author_says",
+        "text": "Против Лича работает связка токсичного молота и щита Эгиды.",
+        "urls": [
+          "https://www.youtube.com/watch?v=eTco-uyFoG4"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Бонус к обычным предметам срабатывает не всегда",
+    "summary_ru": "Игроки замечают, что улучшение на дополнительные обычные предметы иногда даёт меньше обещанного. Один из них позже объяснил это расходом зарядов.",
+    "kind": "bug_report",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgydx8n5w3o/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/_/19tpht0oye3r6/"
+    ],
+    "claims": [
+      {
+        "label": "bug",
+        "text": "Три предмета выпадают примерно в половине случаев, иногда два или один.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/"
+        ]
+      },
+      {
+        "label": "bug",
+        "text": "Улучшение на вторую копию предмета перестало срабатывать.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/"
+        ]
+      },
+      {
+        "label": "author_says",
+        "text": "Дело в зарядах: двойная выдача быстрее их расходует, и последнему убийству достаётся меньше.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgydx8n5w3o/",
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/_/19tpht0oye3r6/"
+        ]
+      },
+      {
+        "label": "fact",
+        "text": "Разработчики ответили, что проверят выдачу предметов за последнее убийство.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgwmbqtb9a9/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Игроки ждут большое обновление",
+    "summary_ru": "Те, кто прошёл всё доступное, спрашивают, когда появятся новые зоны и откроется шахта.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tralt3fhvq9/"
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "После победы над Grim Reaper в игре почти нечего делать.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Платить дальше не стоит, пока не ясно, что обновление готовится.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tralt3fhvq9/"
+        ]
+      },
+      {
+        "label": "fact",
+        "text": "Студия ответила, что читает отзывы игроков; срока обновления в ответе нет.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tiw32g5b2e9/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Герой застревает возле сундука",
+    "summary_ru": "Игрок пишет в App Store, что после открытия сундука героя перебросило за него и вернуться нельзя.",
+    "kind": "bug_report",
+    "urls": [
+      "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&reviewId=14875872506"
+    ],
+    "claims": [
+      {
+        "label": "bug",
+        "text": "После открытия сундука героя перебрасывает за него без пути назад.",
+        "urls": [
+          "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&reviewId=14875872506"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Промокоды: подборка VK Play",
+    "summary_ru": "Известен только заголовок: VK Play обещает все рабочие промокоды на декабрь 2026. Текст не читали.",
+    "kind": "guide",
+    "urls": [
+      "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVHZhWFR3akpVb2lKOWhpSE9BcTdNbjJaWFRWMHIyVGdFeXY3elNieFdFT1A1NWJqZmY1dXlwQ3BnX1RHVFZFdHZZZm9maGxvdDhBbVRpQy1aVjdwNWNXdFpyVlVwY0N1YlJ4WDMxWmVlZjBiTWM0OENENkFzSlpWcFJiczNSWktFd3NFVFcyVUo?oc=5"
+    ]
+  },
+  {
+    "title_ru": "Видеопроверка версии 2.1: «баг всё ещё работает»",
+    "summary_ru": "Известен только заголовок короткого видео: автор пишет, что проверил и баг не исправлен. Какой это баг, из заголовка не понять.",
+    "kind": "video",
+    "urls": [
+      "https://www.youtube.com/shorts/wRyV54hss4g"
+    ],
+    "author_added": "Своя проверка версии 2.1. В описании обновления у студии сказано только про оптимизацию, исправления и стабильность."
+  },
+  {
+    "title_ru": "Условный пример: пост из X про босса-голема",
+    "summary_ru": "Выдуманный пример поста: автор заманивает босса-голема к фонтану лечения, но ожидание монстров портит настроение.",
+    "kind": "discussion",
+    "urls": [
+      "https://example.com/x/example_player/status/1"
+    ],
     "claims": [
       {
         "label": "opinion",
-        "text": "Сложность Башни растёт слишком резко.",
-        "urls": ["https://www.reddit.com/r/ButcherHero_HooknChew/comments/demo001/tower_difficulty/"]
+        "text": "Ожидание появления монстров портит впечатление.",
+        "urls": [
+          "https://example.com/x/example_player/status/1"
+        ]
       }
+    ]
+  },
+  {
+    "title_ru": "На что тратить самоцветы",
+    "summary_ru": "Советы прежние: не покупать характеристики за самоцветы, а копить на мифический аксессуар. Ещё один игрок пишет, что тратил на всё подряд и пожалел.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19tunlthoxwf5/"
+    ],
+    "what_is_new": "Новый довод в старой ветке: игрок тратил на всё подряд и считает, что оно того не стоило.",
+    "claims": [
+      {
+        "label": "opinion",
+        "text": "Тратить на всё подряд не стоит.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19tunlthoxwf5/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Герой застревает возле сундука",
+    "summary_ru": "Игроки в App Store и на Reddit застревают возле сундуков. Выход есть: кнопка «unstuck» в настройках.",
+    "kind": "bug_report",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19ttdj0m7v2n7/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tthkypen2g5/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tuo7xzvlyqp/"
+    ],
+    "what_is_new": "Такой же случай появился на Reddit, а один игрок смог повторить застревание намеренно.",
+    "claims": [
+      {
+        "label": "bug",
+        "text": "Герой застрял в углу рядом со вторым сундуком.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/"
+        ]
+      },
+      {
+        "label": "fact",
+        "text": "Кнопка «unstuck» в настройках освобождает героя.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19ttdj0m7v2n7/",
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tthkypen2g5/"
+        ]
+      },
+      {
+        "label": "bug",
+        "text": "Застревание в этом месте удаётся повторить намеренно.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tuo7xzvlyqp/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Деньги списаны, самоцветы не пришли",
+    "summary_ru": "Пост состоит из одного заголовка: игрок пишет, что оплатил покупку, деньги списали, а самоцветы не пришли.",
+    "kind": "bug_report",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yg1tbk/"
+    ],
+    "claims": [
+      {
+        "label": "bug",
+        "text": "Оплаченные самоцветы не начислены.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yg1tbk/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Уровни сложности вместо ограничения монстров",
+    "summary_ru": "Игрок предлагает уровни сложности для пройденных островов, чтобы не упираться в ограничение появления монстров. Ему отвечают, что это вряд ли сделают.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/",
+      "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/_/19tuyxwpfvk9t/"
+    ],
+    "sides": [
+      {
+        "position": "Нужны уровни сложности, как в Diablo",
+        "arguments": [
+          "Из-за ограничения появлений хочется играть, а делать нечего",
+          "Старые острова с более сильными монстрами дали бы причину фармить дальше",
+          "Слишком быстрый прогресс можно сдержать множителями наград"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/"
+        ]
+      },
+      {
+        "position": "Этого не сделают",
+        "arguments": [
+          "Слишком много механик завязано на зачистку зон и таймеры появления",
+          "Это сделало бы менее привлекательной покупку характеристик"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/_/19tuyxwpfvk9t/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Как победить Grim Reaper: способ игрока",
+    "summary_ru": "Автор берёт два топора и броню на регенерацию с Cogsmith Mask и Flare Wing, а босса уводит в VIP-зону, чтобы удары обычных монстров запускали лечение.",
+    "kind": "guide",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygebjo/"
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "Cogsmith Mask и Flare Wing лечат на долю здоровья при блоке и уклонении.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygebjo/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Кристальные големы появляются слишком редко",
+    "summary_ru": "Игрок не успевает получить мифическое оружие из события с големами и не хочет платить за их вызов. Ему отвечают, что бесплатно ускорить появление нельзя.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv0uxihws6a/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv20h7o4w4g/"
+    ],
+    "claims": [
+      {
+        "label": "fact",
+        "text": "Бесплатного способа ускорить появление големов нет.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv0uxihws6a/",
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv20h7o4w4g/"
+        ]
+      },
+      {
+        "label": "author_says",
+        "text": "За два часа события на обычных появлениях мифические предметы не получить.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv0uxihws6a/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Кристальные големы появляются слишком редко",
+    "summary_ru": "Бесплатно ускорить появление големов нельзя, но долгий путь без платежей есть. Правку файла сохранения ради самоцветов осуждают.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv3xkld5m03/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv7r7dboujm/"
+    ],
+    "what_is_new": "Появился ответ про долгий бесплатный путь и возражение против правки сохранений.",
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "Путь без платежей есть, но занимает намного больше двух-трёх дней.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv3xkld5m03/"
+        ]
+      },
+      {
+        "label": "opinion",
+        "text": "Править сохранение значит обкрадывать авторов игры.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv7r7dboujm/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Есть ли в игре пакет без рекламы",
+    "summary_ru": "Игрок готов заплатить за отключение рекламы, но не находит такой покупки. Одни говорят, что её не бывает, другие уже купили.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvfj9rqbof6/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvhtuknqicj/"
+    ],
+    "sides": [
+      {
+        "position": "Пакета без рекламы здесь не бывает",
+        "arguments": [
+          "Он нужен только играм с принудительной рекламой, а ролики за награду всё равно придётся смотреть"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvfj9rqbof6/"
+        ]
+      },
+      {
+        "position": "Пакет есть и работает",
+        "arguments": [
+          "Игрок из США на Android купил его и забирает всплывающие бонусы без роликов"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvhtuknqicj/"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "label": "opinion",
+        "text": "Доступность пакета может зависеть от региона.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvhtuknqicj/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Прокачка кристаллов идёт слишком медленно",
+    "summary_ru": "Игрок жалуется, что все зачарования проваливаются даже с необычными кристаллами.",
+    "kind": "discussion",
+    "urls": [
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygvnz1/",
+      "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygvnz1/_/19tvj192az9r7/"
+    ],
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "До последнего обновления неудачное зачарование давало пыль, а теперь нет.",
+        "urls": [
+          "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygvnz1/_/19tvj192az9r7/"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Гайд ViRoMax для новичков после обновления 2.1.5",
+    "summary_ru": "Что качать первым, стартовое снаряжение, уязвимости врагов, отхил у фонтана, амулет. Пересказ по таймкодам из описания.",
+    "kind": "video",
+    "urls": [
+      "https://www.youtube.com/watch?v=dhdWSOE3sZ4"
+    ],
+    "author_added": "Разбирает, что изменилось в версии 2.1.5 и как проходить событие после ослабления Эгиды и молота.",
+    "claims": [
+      {
+        "label": "author_says",
+        "text": "Первыми стоит качать здоровье, регенерацию и вампиризм.",
+        "urls": [
+          "https://www.youtube.com/watch?v=dhdWSOE3sZ4"
+        ]
+      }
+    ]
+  },
+  {
+    "title_ru": "Гайд Game Hydro по комплекту Mushroommancer",
+    "summary_ru": "Как получить шапку и щит Mushroommancer и выжать из них больше здоровья и регенерации. Пересказ по описанию видео.",
+    "kind": "guide",
+    "urls": [
+      "https://www.youtube.com/watch?v=hZuJ8UmOuHY"
+    ]
+  },
+  {
+    "title_ru": "Первые 27 тайных сундуков",
+    "summary_ru": "Видео показывает сундуки на островах с 1-го по 10-й и на аренах Atlantic и Valhalla в Башне боссов. Пересказ по описанию.",
+    "kind": "guide",
+    "urls": [
+      "https://www.youtube.com/watch?v=IrZHvXgAy2c"
     ]
   }
 ]
