@@ -71,12 +71,12 @@ export function createApp({ db, gate, allowManualRun, runToken, demo }: AppOptio
   const notFound = (response: ServerResponse): void =>
     sendPage(response, 404, messagePage(context, 'Страницы нет', 'Такого выпуска или адреса не существует.'));
 
-  const showIssue = (response: ServerResponse, date: string): void => {
+  const showIssue = (response: ServerResponse, date: string, all: boolean): void => {
     const issue = getIssue(db, date);
     if (!issue) return notFound(response);
     const dates = listIssueDates(db);
     const view = { ...context, canRun: context.canRun && date === dates[0] };
-    sendPage(response, 200, issuePage(view, issue, dates.length - dates.indexOf(date)));
+    sendPage(response, 200, issuePage(view, issue, dates.length - dates.indexOf(date), all));
   };
 
   const runNow = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
@@ -95,7 +95,8 @@ export function createApp({ db, gate, allowManualRun, runToken, demo }: AppOptio
   };
 
   const route = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
-    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    const { pathname, searchParams } = new URL(request.url ?? '/', 'http://localhost');
+    const all = searchParams.get('all') === '1';
 
     if (pathname === '/run') {
       if (request.method === 'POST') return runNow(request, response);
@@ -108,12 +109,12 @@ export function createApp({ db, gate, allowManualRun, runToken, demo }: AppOptio
     if (pathname === '/health') return send(response, 200, 'application/json', '{"status":"ok"}');
     if (pathname === '/') {
       const [latest] = listIssueDates(db);
-      if (latest) return showIssue(response, latest);
-      return sendPage(response, 200, messagePage(context, 'Первый номер ещё не вышел', 'Загляните чуть позже.'));
+      if (latest) return showIssue(response, latest, all);
+      return sendPage(response, 200, messagePage(context, 'Первое письмо ещё в пути', 'Загляните чуть позже.'));
     }
     if (pathname === '/archive') return sendPage(response, 200, archivePage(context, listIssueDates(db)));
     const date = pathname.match(/^\/issue\/(\d{4}-\d{2}-\d{2})$/)?.[1];
-    if (date) return showIssue(response, date);
+    if (date) return showIssue(response, date, all);
     if (pathname.startsWith('/art/') && (await sendArt(response, pathname.slice('/art/'.length)))) return;
     notFound(response);
   };

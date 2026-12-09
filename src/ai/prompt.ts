@@ -9,11 +9,11 @@ You get new third-party materials, studio posts and the topics already known. An
 {"topics": [{
   "topic_id": number of a known topic these materials continue, or null for a new topic,
   "title_ru": short headline,
-  "summary_ru": 1-4 sentences,
+  "summary_ru": one sentence of at most 25 words,
   "kind": one of ${MATERIAL_KINDS.join(' | ')},
   "item_refs": [numbers of the materials from "items" that belong to the topic],
   "claims": [{"label": one of ${CLAIM_LABELS.join(' | ')}, "text": one statement, "refs": [numbers]}],
-  "sides": [{"position": one side of a dispute, "arguments": [its arguments], "refs": [numbers]}],
+  "sides": [{"position": one side of a dispute, "arguments": [at most 2 short arguments], "refs": [numbers]}],
   "what_is_new": what these materials add to a known topic, otherwise null,
   "author_added": what a third-party author added to a studio announcement or patch, otherwise null
 }]}
@@ -24,7 +24,8 @@ Rules:
 - If a material continues a known topic (same thread title or same subject), reuse its topic_id and fill "what_is_new".
 - For a known topic "summary_ru" describes the WHOLE topic: its current "summary_ru" together with the new materials, and it still matches its "title_ru". Only "what_is_new" describes the addition alone.
 - When materials support one of the "side_positions" of a known topic, repeat that position word for word.
-- For articles and videos give the main points. For discussions say what is argued, give the arguments of each side in "sides" and what is new.
+- "summary_ru" is always one sentence of at most 25 words. For articles and videos it names the main point, the rest goes into "claims".
+- For discussions say what is argued, give at most two short arguments of each side in "sides" and what is new.
 - Claim labels: "fact" is confirmed by the studio or by independent publications, never only by players agreeing, "opinion" is a judgement or wish, "bug" is a reported malfunction, "author_says" is an unconfirmed statement of one author.
 - Every claim and side cites the numbers of the materials it comes from. Never cite a number that does not exist.
 - A material with "title_only": true has no content: say only what its headline says, state that the text was not read, and add no claims from it.

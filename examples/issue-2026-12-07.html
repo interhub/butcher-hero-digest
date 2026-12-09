@@ -4,28 +4,59 @@
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="color-scheme" content="light dark" />
-      <title>Выпуск 2026-12-07 · Мясницкий вестник</title>
+      <meta name="description" content="Что сторонние авторы пишут и снимают о Butcher Hero" />
+      <title>Выпуск 2026-12-07 · Утиная почта</title>
+      <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23ffc83d%22%2F%3E%3Cpath%20d%3D%22M6%2010h20v13H6zM6%2011l10%208%2010-8%22%20fill%3D%22none%22%20stroke%3D%22%23232627%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
       <style>
         :root {
   --paper: #f7f0e4;
+  --paper-deep: #eee4d1;
   --ink: #232627;
-  --soft: #40413e;
   --muted: #5e5c56;
   --rule: #867e73;
   --hairline: #b3aca1;
-  --red: #d7263d;
-  --marker: #ffe14d;
-  --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', 'Times New Roman', serif;
+
+  /* Duck yellow is the only accent. */
+  --accent: #ffc83d;
+  --accent-hover: #f2b621;
+  --on-accent: #232627;
+
+  --fact: #7ed9b5;
+  --on-fact: #232627;
+  --opinion: #dcd2f0;
+  --on-opinion: #232627;
+  --bug: #f4b9ab;
+  --on-bug: #232627;
+  --said: #e6dac2;
+  --on-said: #232627;
+
+  --text-s: 0.875rem;
+  --text-m: 1.125rem;
+  --text-l: 1.4375rem;
+  --text-xl: 1.8125rem;
+  --text-xxl: 2.3125rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', 'Noto Sans', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #17130f;
+    --paper: #1b1813;
+    --paper-deep: #26221b;
     --ink: #ede3cf;
-    --soft: #ede3cf;
     --muted: #b3aca1;
     --rule: #867e73;
-    --hairline: #5e5c56;
+    --hairline: #4d483f;
+
+    --fact: #1e4a3b;
+    --on-fact: #c9f1e0;
+    --opinion: #3b3358;
+    --on-opinion: #e5defa;
+    --bug: #5b2f28;
+    --on-bug: #ffd8cf;
+    --said: #3b352a;
+    --on-said: #ede3cf;
   }
 }
 
@@ -39,33 +70,43 @@ html {
 }
 
 body {
-  max-width: 960px;
+  max-width: 68rem;
   margin: 0 auto;
-  padding: 12px 16px 32px;
+  padding: 16px 20px 40px;
   background: var(--paper);
   color: var(--ink);
-  font: 1.0625rem/1.5 var(--serif);
+  font: var(--text-m) / 1.55 var(--font);
   overflow-wrap: anywhere;
 }
 
 h1,
 h2,
-h3,
-h4 {
+h3 {
   margin: 0 0 8px;
-  line-height: 1.15;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-h2 {
-  font-size: 1.5rem;
+h1 {
+  font-size: var(--text-xl);
 }
 
-h4 {
-  font-size: 1.0625rem;
+h2 {
+  font-size: var(--text-l);
+}
+
+h3 {
+  font-size: var(--text-m);
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 p {
+  max-width: 65ch;
   margin: 0 0 12px;
 }
 
@@ -76,18 +117,44 @@ ol {
 }
 
 li {
+  max-width: 70ch;
   margin-bottom: 6px;
 }
 
 a {
   color: inherit;
+  text-decoration-color: var(--rule);
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+}
+
+a:active {
+  color: var(--muted);
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
 }
 
 .visually-hidden {
@@ -101,215 +168,414 @@ a {
 
 .note {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-s);
   font-weight: 400;
 }
 
 mark {
-  padding: 0.05em 0.2em;
-  background: var(--marker);
-  color: #232627;
+  padding: 0.05em 0.25em;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* Masthead */
+/* Header */
 
 .masthead {
-  text-align: center;
-}
-
-.brand {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding-bottom: 10px;
-  text-align: left;
+  column-gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .mascots {
-  flex: none;
-  width: 96px;
-  height: 96px;
+  width: 92px;
+  height: 92px;
+  border-radius: 24px 24px 24px 6px;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(1.9rem, 8.5vw, 3.5rem);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  overflow-wrap: normal;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .subtitle {
   margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .edition {
-  margin: 0 0 10px;
-  padding: 6px 0;
-  border-top: 5px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.demo {
+  margin: 4px 0 0;
   color: var(--muted);
-  font-size: 1rem;
-  font-style: italic;
+  font-size: var(--text-s);
 }
 
-nav {
+.menu {
   display: flex;
+  grid-column: 1 / -1;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding-bottom: 12px;
-  border-bottom: 3px double var(--ink);
+  align-items: center;
+  gap: 4px 24px;
+  padding-top: 8px;
 }
 
-nav form {
+.menu form {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
   margin: 0;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration-color: transparent;
+}
+
+.tab[aria-current='page'] {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
+}
+
+.button,
+.rest > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 var(--text-m) / 1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+.rest > summary:hover {
+  background: var(--accent-hover);
+}
+
+.button:active,
+.rest > summary:active {
+  color: var(--on-accent);
+  transform: translateY(1px);
 }
 
 .token {
   width: 12em;
   max-width: 100%;
   min-height: 44px;
-  padding: 8px 10px;
-  border: 2px solid var(--rule);
-  border-radius: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
   background: transparent;
   color: var(--ink);
-  font: 1rem/1.2 var(--serif);
+  font: var(--text-m) / 1.2 var(--font);
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
+.demo {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+main {
+  padding-top: 24px;
+}
+
+/* Empty and failure states */
+
+.scene {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.scene h1,
+.scene h2 {
+  font-size: var(--text-xl);
+}
+
+.scene h3 {
+  margin-top: 16px;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  border-radius: 24px 24px 24px 6px;
+}
+
+.trouble .art {
+  max-width: 17rem;
+}
+
+.failed {
+  padding: 0;
+  list-style: none;
+}
+
+.failed li {
+  margin-bottom: 12px;
+}
+
+.failed .badge {
+  display: table;
+  margin-bottom: 4px;
+}
+
+/* Highlights */
+
+.highlights {
+  margin-bottom: 32px;
+}
+
+.highlights ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  margin: 0;
+}
+
+.highlights a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   min-height: 44px;
-  padding: 8px 14px;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--ink);
-  font: 700 1rem/1.2 var(--serif);
-  text-decoration: none;
-  cursor: pointer;
+  padding: 8px 0;
+  line-height: 1.35;
+  text-decoration-color: transparent;
 }
 
-.button.primary {
-  background: var(--ink);
-  color: var(--paper);
+.highlights a::before {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  content: '';
+}
+
+.highlights a:hover {
+  text-decoration-color: var(--accent);
 }
 
 /* Stories */
 
-main {
-  padding-top: 20px;
-}
-
 .card {
-  min-width: 0;
-  margin-bottom: 28px;
-  padding-top: 10px;
-  border-top: 1px solid var(--ink);
-}
-
-.card.lead {
-  border-top: 5px solid var(--ink);
-}
-
-.kicker {
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.headline {
-  font-size: 1.5rem;
-  font-weight: 800;
-}
-
-.lead .headline {
-  font-size: clamp(2rem, 8vw, 3.25rem);
-  font-weight: 900;
-  line-height: 1.05;
-}
-
-.byline {
-  color: var(--muted);
-  font-style: italic;
-}
-
-.lead .summary {
-  font-size: 1.1875rem;
-}
-
-.marks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  column-gap: 28px;
+  padding: 24px 0 12px;
+  border-top: 1px solid var(--hairline);
+  scroll-margin-top: 12px;
 }
 
-.added {
-  padding-left: 12px;
-  border-left: 3px solid var(--rule);
+.card > * {
+  flex-basis: 100%;
+  min-width: 0;
 }
 
-.sides h4,
-.originals h4 {
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--hairline);
+.card:target .headline {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+.lead {
+  padding: 0 0 20px;
+  border-top: 0;
+}
+
+.lead .headline {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.lead .gist {
+  font-size: var(--text-l);
+  line-height: 1.45;
+}
+
+.gist {
+  margin-bottom: 10px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 4px;
+}
+
+.facts {
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.badge-fact {
+  background: var(--fact);
+  color: var(--on-fact);
+}
+
+.badge-opinion {
+  background: var(--opinion);
+  color: var(--on-opinion);
+}
+
+.badge-bug {
+  background: var(--bug);
+  color: var(--on-bug);
+}
+
+.badge-author_says {
+  background: var(--said);
+  color: var(--on-said);
+}
+
+.badge-unchecked {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.badge-title-only,
+.badge-sample {
+  border: 1px dashed var(--rule);
+  color: var(--ink);
+}
+
+.card > .original {
+  display: inline-flex;
+  flex-basis: auto;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+}
+
+.card > .more {
+  flex: 1 1 9rem;
+}
+
+.card > .more[open] {
+  flex-basis: 100%;
+}
+
+summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.more > summary,
+.fold:not(.rest) > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.more > summary {
+  color: var(--muted);
+}
+
+.more > summary:hover,
+.fold:not(.rest) > summary:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.more > summary::-webkit-details-marker,
+.fold:not(.rest) > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary::before,
+.fold:not(.rest) > summary::before {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.more[open] > summary::before,
+.fold:not(.rest)[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.more[open] {
+  padding-bottom: 8px;
+}
+
+.more h3 {
+  margin-top: 20px;
 }
 
 .side {
   margin-bottom: 12px;
-  padding: 10px 12px 2px;
-  border: 1px solid var(--rule);
+}
+
+.side + .side {
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
 }
 
 .position {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   font-weight: 700;
 }
 
-.claims {
-  margin-bottom: 4px;
-}
-
-.claims h4 {
+.claims h3 {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  margin: 18px 0 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
 }
 
 .claims li {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .refs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   vertical-align: middle;
 }
 
@@ -317,208 +583,368 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 22px;
-  font-size: 1rem;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--paper-deep);
+  font-size: var(--text-s);
+  font-weight: 600;
   text-decoration: none;
+}
+
+.ref:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .originals ol {
   padding-left: 1.5em;
 }
 
-.original {
+.source {
   display: block;
   min-height: 44px;
   padding: 4px 0;
 }
 
-.original > span {
+.source > span {
   display: block;
 }
 
-.original .link-title {
+.source .link-title {
   text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
 }
 
-a.original:has(.link-title) {
+a.source:has(.link-title) {
   text-decoration: none;
 }
 
-/* Stamps */
-
-.stamp {
-  display: inline-block;
-  padding: 2px 10px;
-  border: 4px double var(--red);
-  border-radius: 9px 4px 11px 3px / 3px 10px 4px 9px;
-  color: var(--red);
-  font: 900 1.1875rem/1.25 var(--serif);
-  letter-spacing: 0.08em;
-  transform: rotate(-3deg);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 4'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 4'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+a.source:hover .link-title {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
 }
 
-.sample {
-  display: inline-block;
-  padding: 0 8px;
-  border: 1px dashed var(--rule);
-  color: var(--muted);
-  font-size: 1rem;
-  letter-spacing: 0.05em;
+/* Service sections */
+
+.paging {
+  max-width: none;
+  margin: 0;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--hairline);
 }
 
-/* Service blocks */
-
-.box {
-  margin-bottom: 28px;
-  padding: 14px;
-  border: 1px solid var(--ink);
-  outline: 1px solid var(--ink);
-  outline-offset: 3px;
+.fold {
+  padding: 4px 0;
+  border-top: 1px solid var(--hairline);
 }
 
-.verdict {
-  text-align: center;
+.fold:not(.rest) > summary {
+  padding: 8px 0;
 }
 
-.verdict h1,
-.verdict h2 {
-  font-size: clamp(1.75rem, 7vw, 2.75rem);
-  font-weight: 900;
+.rest {
+  padding: 16px 0;
 }
 
-.art {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin: 0 auto 12px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .mascots,
-  .art {
-    padding: 6px;
-    border: 1px solid var(--rule);
-    background: #f7f0e4;
-    box-shadow: 0 0 0 3px #17130f, 0 0 0 4px var(--hairline);
-  }
-}
-
-.sources,
-.excluded {
+.rest[open] > summary {
   margin-bottom: 24px;
-  padding-top: 10px;
-  border-top: 5px solid var(--ink);
 }
 
+.queue ul,
 .sources ul,
 .excluded ul,
-.queue ul,
 .archive {
   padding: 0;
   list-style: none;
 }
 
+.queue li,
 .sources li,
 .excluded li,
-.queue li,
 .archive li {
   margin: 0;
   padding: 10px 0;
-  border-bottom: 1px solid var(--hairline);
 }
 
-.check .stamp {
-  margin: 6px 8px 6px 0;
+.queue li + li,
+.sources li + li,
+.excluded li + li,
+.archive li + li {
+  border-top: 1px solid var(--hairline);
 }
 
 .state {
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.check div > span:not(.stamp) {
+.check div > span:not(.badge) {
   display: block;
 }
 
-summary {
-  min-height: 44px;
-  padding: 8px 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .updated {
-  text-align: center;
+  max-width: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
 }
 
 footer {
-  padding-top: 12px;
-  border-top: 3px double var(--ink);
+  margin-top: 28px;
   color: var(--muted);
-  font-size: 1rem;
-  text-align: center;
+  font-size: var(--text-s);
 }
 
-@media (min-width: 760px) {
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a,
+  .button,
+  .skip,
+  summary,
+  summary::before {
+    transition:
+      color 160ms var(--ease),
+      background-color 160ms var(--ease),
+      text-decoration-color 160ms var(--ease),
+      transform 160ms var(--ease);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .mascots,
+  .art {
+    filter: brightness(0.9);
+  }
+}
+
+@media (min-width: 780px) {
   body {
-    padding-inline: 24px;
+    padding-inline: 32px;
+  }
+
+  .masthead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 24px;
+    padding-bottom: 16px;
   }
 
   .mascots {
-    width: 128px;
-    height: 128px;
+    width: 120px;
+    height: 120px;
   }
 
-  .columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 28px;
+  .title {
+    font-size: var(--text-xxl);
   }
 
-  .columns > .card:only-child {
+  .menu {
+    grid-column: auto;
+    align-self: end;
+    justify-content: flex-end;
+  }
+
+  .scene {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 40px;
+  }
+
+  .scene > div:only-child {
     grid-column: 1 / -1;
+  }
+
+  .trouble .art {
+    max-width: 22rem;
+  }
+
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 42rem);
+    align-items: start;
+    column-gap: 56px;
+  }
+
+  .highlights {
+    position: sticky;
+    top: 20px;
+    margin: 0;
+  }
+
+  .lead .headline {
+    font-size: var(--text-xxl);
   }
 }
 
       </style>
     </head>
     <body>
+      <a class="skip" href="#content">К новостям</a>
       <header class="masthead">
-        <div class="brand">
-          <img class="mascots" src="../public/art/mascots.webp" alt="Утка-репортёр шепчет мопсу-редактору" width="480" height="480" />
-          <div>
-            <p class="title">Мясницкий вестник</p>
-            <p class="subtitle">Ежедневный дайджест Butcher Hero</p>
-          </div>
+        <img class="mascots" src="../public/art/mascots.webp" alt="Утка в кепке шепчет новости мопсу в очках" width="480" height="480" />
+        <div>
+          <p class="title">Утиная почта</p>
+          <p class="subtitle">Новости о Butcher Hero за день</p>
+          <p class="edition">№ 1 · понедельник, 7 декабря 2026 г.</p>
         </div>
-        <p class="edition">№ 1 · понедельник, 7 декабря 2026 г.</p>
-        <p class="demo">Демо-режим: сохранённые данные и готовые выжимки, ключи не нужны.</p>
         
       </header>
-      <main>
+      <p class="demo">Демо-режим: сохранённые данные и готовые выжимки, ключи не нужны.</p>
+      <main id="content">
     <h1 class="visually-hidden">Выпуск за понедельник, 7 декабря 2026 г.</h1>
      
-    <article class="card lead">
-    <p class="kicker">Обсуждение · Reddit · 7 декабря</p>
-    <h2 class="headline">Стоит ли играть без доната: игроки спорят</h2>
-    <p class="byline">gm2551, Beanbith, blahdeblahdeda, Individual_Cow7925, theartistfnaSDF1</p>
+    <div class="spread"><nav class="highlights" aria-labelledby="highlights">
+    <h2 id="highlights">Главное за день</h2>
+    <ul>
+      <li><a href="#card-4">Бонус к обычным предметам срабатывает не всегда</a></li><li><a href="#card-5">Игроки ждут большое обновление</a></li><li><a href="#card-6">Герой застревает возле сундука</a></li><li><a href="#card-10">Стоит ли играть без доната: игроки спорят</a></li><li><a href="#card-11">На что тратить самоцветы</a></li>
+    </ul>
+  </nav> <div class="feed">
+    <article class="card lead" id="card-4">
+    <h2 class="headline">Бонус к обычным предметам срабатывает не всегда</h2>
+    <p class="gist">Игроки замечают, что улучшение на дополнительные обычные предметы иногда даёт меньше обещанного.</p>
+    <p class="meta">
+      <span class="facts">Сообщение об ошибке · Reddit · 6 декабря</span>
+      <span class="badge badge-fact">факт</span><span class="badge badge-bug">баг</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Only 1 common item">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    <p>Игроки замечают, что улучшение на дополнительные обычные предметы иногда даёт меньше обещанного. Один из них позже объяснил это расходом зарядов.</p>
     
-    <p class="summary">Новичок на 4-м острове спрашивает, нужно ли платить, чтобы продвигаться. Часть игроков отвечает, что игра долгая, но проходима без денег; один называет её ловушкой уже вложенных денег.</p>
+    
+     <section class="claims claims-fact">
+      <h3><span class="badge badge-fact">факт</span> <span class="note">подтверждено студией или двумя независимыми публикациями</span></h3>
+      <ul>
+        <li>Разработчики ответили, что проверят выдачу предметов за последнее убийство. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgwmbqtb9a9/" rel="noopener noreferrer" target="_blank" aria-label="Пост студии на reddit.com">студия: reddit.com</a></span></li>
+      </ul>
+    </section><section class="claims claims-bug">
+      <h3><span class="badge badge-bug">баг</span> <span class="note">сообщают об ошибке</span></h3>
+      <ul>
+        <li>Три предмета выпадают примерно в половине случаев, иногда два или один. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Common item drops + increase not consistently applying">3</a></span></li><li>Улучшение на вторую копию предмета перестало срабатывать. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Only 1 common item">1</a></span></li>
+      </ul>
+    </section><section class="claims claims-author_says">
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
+      <ul>
+        <li>Дело в зарядах: двойная выдача быстрее их расходует, и последнему убийству достаётся меньше. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgydx8n5w3o/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Only 1 common item">2</a><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/_/19tpht0oye3r6/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Common item drops + increase not consistently applying">4</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h3>Источники</h3>
+    <ol>
+      <li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/" rel="noopener noreferrer" target="_blank"><span class="link-title">Only 1 common item</span>
+              <span class="note">Reddit · Karmuk86 · 25 ноября</span></a>
+        </li><li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgydx8n5w3o/" rel="noopener noreferrer" target="_blank"><span class="link-title">Only 1 common item</span>
+              <span class="note">Reddit · Karmuk86 · 1 декабря</span></a>
+        </li><li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/" rel="noopener noreferrer" target="_blank"><span class="link-title">Common item drops + increase not consistently applying</span>
+              <span class="note">Reddit · blandfritter · 6 декабря</span></a>
+        </li><li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/_/19tpht0oye3r6/" rel="noopener noreferrer" target="_blank"><span class="link-title">Common item drops + increase not consistently applying</span>
+              <span class="note">Reddit · Karmuk86 · 6 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </details>
+  </article><article class="card" id="card-5">
+    <h2 class="headline">Игроки ждут большое обновление</h2>
+    <p class="gist">Те, кто прошёл всё доступное, спрашивают, когда появятся новые зоны и откроется шахта.</p>
+    <p class="meta">
+      <span class="facts">Обсуждение · Reddit · 7 декабря</span>
+      <span class="badge badge-fact">факт</span><span class="badge badge-opinion">мнение</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Any news on the next update, new biomes and the mine?">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    
+    
+    
+     <section class="claims claims-fact">
+      <h3><span class="badge badge-fact">факт</span> <span class="note">подтверждено студией или двумя независимыми публикациями</span></h3>
+      <ul>
+        <li>Студия ответила, что читает отзывы игроков; срока обновления в ответе нет. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tiw32g5b2e9/" rel="noopener noreferrer" target="_blank" aria-label="Пост студии на reddit.com">студия: reddit.com</a></span></li>
+      </ul>
+    </section><section class="claims claims-opinion">
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
+      <ul>
+        <li>Платить дальше не стоит, пока не ясно, что обновление готовится. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tralt3fhvq9/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Any news on the next update, new biomes and the mine?">2</a></span></li>
+      </ul>
+    </section><section class="claims claims-author_says">
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
+      <ul>
+        <li>После победы над Grim Reaper в игре почти нечего делать. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Any news on the next update, new biomes and the mine?">1</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h3>Источники</h3>
+    <ol>
+      <li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any news on the next update, new biomes and the mine?</span>
+              <span class="note">Reddit · Aggressive-War-5050 · 2 декабря</span></a>
+        </li><li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tralt3fhvq9/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any news on the next update, new biomes and the mine?</span>
+              <span class="note">Reddit · BigBBricks · 7 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </details>
+  </article><article class="card" id="card-6">
+    <h2 class="headline">Герой застревает возле сундука</h2>
+    <p class="gist">Игрок пишет в App Store, что после открытия сундука героя перебросило за него и вернуться нельзя.</p>
+    <p class="meta">
+      <span class="facts">Сообщение об ошибке · Сайт · 5 декабря</span>
+      <span class="badge badge-bug">баг</span>
+      
+      
+    </p>
+    <a class="original" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Нашел баг, открыл сундук и оказался заперт за ним">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    
+    
+    
+     <section class="claims claims-bug">
+      <h3><span class="badge badge-bug">баг</span> <span class="note">сообщают об ошибке</span></h3>
+      <ul>
+        <li>После открытия сундука героя перебрасывает за него без пути назад. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Нашел баг, открыл сундук и оказался заперт за ним">1</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h3>Источники</h3>
+    <ol>
+      <li>
+          <a class="source" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank"><span class="link-title">Нашел баг, открыл сундук и оказался заперт за ним</span>
+              <span class="note">Сайт · KosiAk47 · 5 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </details>
+  </article><article class="card" id="card-10">
+    <h2 class="headline">Стоит ли играть без доната: игроки спорят</h2>
+    <p class="gist">Новичок на 4-м острове спрашивает, нужно ли платить, чтобы продвигаться.</p>
+    <p class="meta">
+      <span class="facts">Обсуждение · Reddit · 7 декабря</span>
+      <span class="badge badge-opinion">мнение</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Is this game worth playing?">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    <p>Новичок на 4-м острове спрашивает, нужно ли платить, чтобы продвигаться. Часть игроков отвечает, что игра долгая, но проходима без денег; один называет её ловушкой уже вложенных денег.</p>
     
     
     <section class="sides">
-    <h4>О чём спорят</h4>
+    <h3>О чём спорят</h3>
     <div class="side">
         <p class="position">Можно играть без доната</p>
         <ul>
-          <li>Это медленный гринд, платить не обязательно</li><li>За 2,5 недели без платежей реально дойти до 9-го острова: сильных врагов тянут к фонтану лечения</li><li>Деньги только ускоряют прогресс</li>
+          <li>Это медленный гринд, платить не обязательно</li><li>За 2,5 недели без платежей реально дойти до 9-го острова: сильных врагов тянут к фонтану лечения</li>
         </ul>
         <p class="key-messages">Ключевые сообщения: <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6292jfj6/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Is this game worth playing?">2</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Is this game worth playing?">3</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19ts1jwiitbvk/" rel="noopener noreferrer" target="_blank" aria-label="Источник 5: Is this game worth playing?">5</a></span></p>
       </div><div class="side">
@@ -529,348 +955,315 @@ footer {
         <p class="key-messages">Ключевые сообщения: <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Is this game worth playing?">4</a></span></p>
       </div>
   </section> <section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
       <ul>
         <li>Это ловушка уже вложенных денег, как во многих условно бесплатных играх. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Is this game worth playing?">4</a></span></li>
       </ul>
     </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
       <ul>
         <li>Игрок за 2,5 недели без платежей дошёл до 9-го острова. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Is this game worth playing?">3</a></span></li>
       </ul>
     </section> <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
               <span class="note">Reddit · gm2551 · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6292jfj6/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6292jfj6/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
               <span class="note">Reddit · Beanbith · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz6s7eb5nm/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
               <span class="note">Reddit · blahdeblahdeda · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19trz8gn9v0wz/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
               <span class="note">Reddit · Individual_Cow7925 · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19ts1jwiitbvk/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yfbakn/_/19ts1jwiitbvk/" rel="noopener noreferrer" target="_blank"><span class="link-title">Is this game worth playing?</span>
               <span class="note">Reddit · theartistfnaSDF1 · 7 декабря</span></a>
         </li>
     </ol>
   </section>
-  </article>
-    <div class="columns"><article class="card">
-    <p class="kicker">Обсуждение · Сайт, Reddit · 7 декабря</p>
-    <h3 class="headline">Долгое ожидание монстров: частая жалоба</h3>
-    <p class="byline">tsilindr, OMGMisha, nedovolniy uzer, Fuzzy-Entertainer-27</p>
-    
-    <p class="summary">В отзывах App Store и на Reddit жалуются: после зачистки монстров их приходится ждать часами, и играть становится нечем.</p>
-    
-    
-     <section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
-      <ul>
-        <li>Нужен способ ускорить появление монстров, хотя бы за просмотр рекламы. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14884531590" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Вы ничего не предпринимаете.">3</a></span></li><li>Игра всё больше переходит к схеме «плати, чтобы побеждать». <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ye7nhw/_/19tr52icddiv8/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Promo codes">4</a></span></li>
-      </ul>
-    </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
-      <ul>
-        <li>Повторного появления монстров игроки ждут часами. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14880511430" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Ожидание мобов!">1</a><a class="ref" href="https://apps.apple.com/us/app/id6757722046?see-all=reviews&amp;reviewId=14882962388" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Stick with the ad">2</a></span></li>
-      </ul>
-    </section> <section class="originals">
-    <h4>Оригиналы</h4>
-    <ol>
-      <li>
-          <a class="original" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14880511430" rel="noopener noreferrer" target="_blank"><span class="link-title">Ожидание мобов!</span>
-              <span class="note">Сайт · tsilindr · 6 декабря</span></a>
-        </li><li>
-          <a class="original" href="https://apps.apple.com/us/app/id6757722046?see-all=reviews&amp;reviewId=14882962388" rel="noopener noreferrer" target="_blank"><span class="link-title">Stick with the ad</span>
-              <span class="note">Сайт · OMGMisha · 7 декабря</span></a>
-        </li><li>
-          <a class="original" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14884531590" rel="noopener noreferrer" target="_blank"><span class="link-title">Вы ничего не предпринимаете.</span>
-              <span class="note">Сайт · nedovolniy uzer · 7 декабря</span></a>
-        </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ye7nhw/_/19tr52icddiv8/" rel="noopener noreferrer" target="_blank"><span class="link-title">Promo codes</span>
-              <span class="note">Reddit · Fuzzy-Entertainer-27 · 7 декабря</span></a>
-        </li>
-    </ol>
-  </section>
-  </article><article class="card">
-    <p class="kicker">Обсуждение · Reddit · 7 декабря</p>
-    <h3 class="headline">На что тратить самоцветы</h3>
-    <p class="byline">Interesting_Can1497, CicadaAffectionate56, Fickle-Champion-2530, Informal-Touch2119, Hookweave</p>
-    
-    <p class="summary">Игрок накопил самоцветы и спрашивает, какие характеристики купить. Отвечающие советуют не покупать характеристики, а копить на мифический аксессуар.</p>
+  </details>
+  </article><article class="card" id="card-11">
+    <h2 class="headline">На что тратить самоцветы</h2>
+    <p class="gist">Игрок накопил самоцветы и спрашивает, какие характеристики купить.</p>
+    <p class="meta">
+      <span class="facts">Обсуждение · Reddit · 7 декабря</span>
+      <span class="badge badge-opinion">мнение</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: What to buy with gems?">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    <p>Игрок накопил самоцветы и спрашивает, какие характеристики купить. Отвечающие советуют не покупать характеристики, а копить на мифический аксессуар.</p>
     
     
      <section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
       <ul>
         <li>Покупать характеристики за самоцветы невыгодно. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: What to buy with gems?">2</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank" aria-label="Источник 5: What to buy with gems?">5</a></span></li><li>Сначала стоит взять Crystal Jar или Gem Ring. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: What to buy with gems?">4</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank" aria-label="Источник 5: What to buy with gems?">5</a></span></li>
       </ul>
     </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
       <ul>
         <li>Мифический аксессуар можно купить за 3000 самоцветов во время ежедневного события. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: What to buy with gems?">3</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: What to buy with gems?">4</a></span></li>
       </ul>
     </section> <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
               <span class="note">Reddit · Interesting_Can1497 · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
               <span class="note">Reddit · CicadaAffectionate56 · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
               <span class="note">Reddit · Fickle-Champion-2530 · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
               <span class="note">Reddit · Informal-Touch2119 · 7 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
               <span class="note">Reddit · Hookweave · 7 декабря</span></a>
         </li>
     </ol>
   </section>
-  </article><article class="card">
-    <p class="kicker">Статья · Сайт · 7 декабря</p>
-    <h3 class="headline">Разбор huxiu: за счёт чего растёт Butcher Hero</h3>
-    <p class="byline">虎嗅 / 扬帆出海</p>
+  </details>
+  </article><article class="card" id="card-1">
+    <h2 class="headline">Долгое ожидание монстров: частая жалоба</h2>
+    <p class="gist">В отзывах App Store и на Reddit жалуются: после зачистки монстров их приходится ждать часами, и играть становится нечем.</p>
+    <p class="meta">
+      <span class="facts">Обсуждение · Сайт, Reddit · 7 декабря</span>
+      <span class="badge badge-opinion">мнение</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14880511430" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Ожидание мобов!">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
     
-    <p class="summary">Китайское издание huxiu разбирает рост игры: механика «подцепить крюком и съесть», 17 островов с постоянными точками монстров, лиги и временные события.</p>
     
     
      <section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
       <ul>
-        <li>Долгое ожидание монстров, местами 20 часов и больше, давит на бесплатных игроков и вызывает плохие отзывы в Google Play. <span class="refs"><a class="ref" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">1</a></span></li>
+        <li>Нужен способ ускорить появление монстров, хотя бы за просмотр рекламы. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14884531590" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Вы ничего не предпринимаете.">3</a></span></li><li>Игра всё больше переходит к схеме «плати, чтобы побеждать». <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ye7nhw/_/19tr52icddiv8/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Promo codes">4</a></span></li>
       </ul>
     </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
       <ul>
-        <li>По оценке сервиса Diandian за 30 дней: около 1,75 млн загрузок и 16,28 млн долларов выручки. <span class="refs"><a class="ref" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">1</a></span></li><li>Реклама только за награду, без принудительных вставок. <span class="refs"><a class="ref" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">1</a></span></li>
+        <li>Повторного появления монстров игроки ждут часами. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14880511430" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Ожидание мобов!">1</a><a class="ref" href="https://apps.apple.com/us/app/id6757722046?see-all=reviews&amp;reviewId=14882962388" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Stick with the ad">2</a></span></li>
       </ul>
     </section> <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank"><span class="link-title">月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？</span>
-              <span class="note">Сайт · 虎嗅 / 扬帆出海 · 7 декабря</span></a>
-        </li>
-    </ol>
-  </section>
-  </article><article class="card">
-    <p class="kicker">Обсуждение · Reddit · 7 декабря</p>
-    <h3 class="headline">Игроки ждут большое обновление</h3>
-    <p class="byline">Aggressive-War-5050, BigBBricks</p>
-    
-    <p class="summary">Те, кто прошёл всё доступное, спрашивают, когда появятся новые зоны и откроется шахта.</p>
-    
-    
-     <section class="claims claims-fact">
-      <h4><span class="stamp ">ФАКТ</span> <span class="note">подтверждено студией или двумя независимыми публикациями</span></h4>
-      <ul>
-        <li>Студия ответила, что читает отзывы игроков; срока обновления в ответе нет. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tiw32g5b2e9/" rel="noopener noreferrer" target="_blank" aria-label="Пост студии на reddit.com">студия: reddit.com</a></span></li>
-      </ul>
-    </section><section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
-      <ul>
-        <li>Платить дальше не стоит, пока не ясно, что обновление готовится. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tralt3fhvq9/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Any news on the next update, new biomes and the mine?">2</a></span></li>
-      </ul>
-    </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
-      <ul>
-        <li>После победы над Grim Reaper в игре почти нечего делать. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Any news on the next update, new biomes and the mine?">1</a></span></li>
-      </ul>
-    </section> <section class="originals">
-    <h4>Оригиналы</h4>
-    <ol>
-      <li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any news on the next update, new biomes and the mine?</span>
-              <span class="note">Reddit · Aggressive-War-5050 · 2 декабря</span></a>
+          <a class="source" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14880511430" rel="noopener noreferrer" target="_blank"><span class="link-title">Ожидание мобов!</span>
+              <span class="note">Сайт · tsilindr · 6 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tralt3fhvq9/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any news on the next update, new biomes and the mine?</span>
-              <span class="note">Reddit · BigBBricks · 7 декабря</span></a>
+          <a class="source" href="https://apps.apple.com/us/app/id6757722046?see-all=reviews&amp;reviewId=14882962388" rel="noopener noreferrer" target="_blank"><span class="link-title">Stick with the ad</span>
+              <span class="note">Сайт · OMGMisha · 7 декабря</span></a>
+        </li><li>
+          <a class="source" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14884531590" rel="noopener noreferrer" target="_blank"><span class="link-title">Вы ничего не предпринимаете.</span>
+              <span class="note">Сайт · nedovolniy uzer · 7 декабря</span></a>
+        </li><li>
+          <a class="source" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ye7nhw/_/19tr52icddiv8/" rel="noopener noreferrer" target="_blank"><span class="link-title">Promo codes</span>
+              <span class="note">Reddit · Fuzzy-Entertainer-27 · 7 декабря</span></a>
         </li>
     </ol>
   </section>
-  </article><article class="card">
-    <p class="kicker">Гайд · YouTube, Сайт · 7 декабря</p>
-    <h3 class="headline">Фарм на слишком сложных островах</h3>
-    <p class="byline">Game Hydro, check-app.de</p>
+  </details>
+  </article><article class="card" id="card-2">
+    <h2 class="headline">Фарм на слишком сложных островах</h2>
+    <p class="gist">Check-App и Game Hydro советуют добывать улучшения там, куда герой ещё не дорос: так развитие идёт заметно быстрее.</p>
+    <p class="meta">
+      <span class="facts">Гайд · YouTube, Сайт · 7 декабря</span>
+      <span class="badge badge-opinion">мнение</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://www.youtube.com/watch?v=jnLfdabB4Ek" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: HARD Island Farming Guide!! || Butcher Hero: Hook ‘n Chew RPG">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
     
-    <p class="summary">Check-App и Game Hydro советуют добывать улучшения там, куда герой ещё не дорос: так развитие идёт заметно быстрее.</p>
     
     
      <section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
       <ul>
         <li>Против мини-боссов помогает копьё: два удара и отход. <span class="refs"><a class="ref" href="https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Butcher Hero Farming Guide: Warum du auf schwierigen Inseln zuerst Bäume statt Bosse farmen solltest">2</a></span></li>
       </ul>
     </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
       <ul>
         <li>Деревья на сложных островах имеют много здоровья, но не атакуют: их выгодно бить. <span class="refs"><a class="ref" href="https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Butcher Hero Farming Guide: Warum du auf schwierigen Inseln zuerst Bäume statt Bosse farmen solltest">2</a></span></li><li>Отдельные деревья на 10-м острове дают около 600-700 здоровья, 50 защиты или 12 регенерации. <span class="refs"><a class="ref" href="https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Butcher Hero Farming Guide: Warum du auf schwierigen Inseln zuerst Bäume statt Bosse farmen solltest">2</a></span></li>
       </ul>
     </section> <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://www.youtube.com/watch?v=jnLfdabB4Ek" rel="noopener noreferrer" target="_blank"><span class="link-title">HARD Island Farming Guide!! || Butcher Hero: Hook ‘n Chew RPG</span>
+          <a class="source" href="https://www.youtube.com/watch?v=jnLfdabB4Ek" rel="noopener noreferrer" target="_blank"><span class="link-title">HARD Island Farming Guide!! || Butcher Hero: Hook ‘n Chew RPG</span>
               <span class="note">YouTube · Game Hydro · 3 декабря</span></a>
         </li><li>
-          <a class="original" href="https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/" rel="noopener noreferrer" target="_blank"><span class="link-title">Butcher Hero Farming Guide: Warum du auf schwierigen Inseln zuerst Bäume statt Bosse farmen solltest</span>
+          <a class="source" href="https://www.check-app.de/2026/12/07/butcher-hero-farming-guide-warum-du-auf-schwierigen-inseln-zuerst-baeume-statt-bosse-farmen-solltest/" rel="noopener noreferrer" target="_blank"><span class="link-title">Butcher Hero Farming Guide: Warum du auf schwierigen Inseln zuerst Bäume statt Bosse farmen solltest</span>
               <span class="note">Сайт · check-app.de · 7 декабря</span></a>
         </li>
     </ol>
   </section>
-  </article><article class="card">
-    <p class="kicker">Сообщение об ошибке · Reddit · 6 декабря</p>
-    <h3 class="headline">Бонус к обычным предметам срабатывает не всегда</h3>
-    <p class="byline">Karmuk86, blandfritter</p>
+  </details>
+  </article>
+    <details class="fold rest"><summary>ещё 5</summary><article class="card" id="card-12">
+    <h2 class="headline">Разбор huxiu: за счёт чего растёт Butcher Hero</h2>
+    <p class="gist">Китайское издание huxiu разбирает рост игры: механика «подцепить крюком и съесть», 17 островов с постоянными точками монстров, лиги и временные события.</p>
+    <p class="meta">
+      <span class="facts">Статья · Сайт · 7 декабря</span>
+      <span class="badge badge-opinion">мнение</span><span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
     
-    <p class="summary">Игроки замечают, что улучшение на дополнительные обычные предметы иногда даёт меньше обещанного. Один из них позже объяснил это расходом зарядов.</p>
-    
-    
-     <section class="claims claims-fact">
-      <h4><span class="stamp ">ФАКТ</span> <span class="note">подтверждено студией или двумя независимыми публикациями</span></h4>
-      <ul>
-        <li>Разработчики ответили, что проверят выдачу предметов за последнее убийство. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgwmbqtb9a9/" rel="noopener noreferrer" target="_blank" aria-label="Пост студии на reddit.com">студия: reddit.com</a></span></li>
-      </ul>
-    </section><section class="claims claims-bug">
-      <h4><span class="stamp ">БАГ</span> <span class="note">сообщают об ошибке</span></h4>
-      <ul>
-        <li>Три предмета выпадают примерно в половине случаев, иногда два или один. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Common item drops + increase not consistently applying">3</a></span></li><li>Улучшение на вторую копию предмета перестало срабатывать. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Only 1 common item">1</a></span></li>
-      </ul>
-    </section><section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
-      <ul>
-        <li>Дело в зарядах: двойная выдача быстрее их расходует, и последнему убийству достаётся меньше. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgydx8n5w3o/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Only 1 common item">2</a><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/_/19tpht0oye3r6/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Common item drops + increase not consistently applying">4</a></span></li>
-      </ul>
-    </section> <section class="originals">
-    <h4>Оригиналы</h4>
-    <ol>
-      <li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/" rel="noopener noreferrer" target="_blank"><span class="link-title">Only 1 common item</span>
-              <span class="note">Reddit · Karmuk86 · 25 ноября</span></a>
-        </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgydx8n5w3o/" rel="noopener noreferrer" target="_blank"><span class="link-title">Only 1 common item</span>
-              <span class="note">Reddit · Karmuk86 · 1 декабря</span></a>
-        </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/" rel="noopener noreferrer" target="_blank"><span class="link-title">Common item drops + increase not consistently applying</span>
-              <span class="note">Reddit · blandfritter · 6 декабря</span></a>
-        </li><li>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ye4sle/_/19tpht0oye3r6/" rel="noopener noreferrer" target="_blank"><span class="link-title">Common item drops + increase not consistently applying</span>
-              <span class="note">Reddit · Karmuk86 · 6 декабря</span></a>
-        </li>
-    </ol>
-  </section>
-  </article><article class="card">
-    <p class="kicker">Сообщение об ошибке · Сайт · 5 декабря</p>
-    <h3 class="headline">Герой застревает возле сундука</h3>
-    <p class="byline">KosiAk47</p>
-    
-    <p class="summary">Игрок пишет в App Store, что после открытия сундука героя перебросило за него и вернуться нельзя.</p>
-    
-    
-     <section class="claims claims-bug">
-      <h4><span class="stamp ">БАГ</span> <span class="note">сообщают об ошибке</span></h4>
-      <ul>
-        <li>После открытия сундука героя перебрасывает за него без пути назад. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Нашел баг, открыл сундук и оказался заперт за ним">1</a></span></li>
-      </ul>
-    </section> <section class="originals">
-    <h4>Оригиналы</h4>
-    <ol>
-      <li>
-          <a class="original" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank"><span class="link-title">Нашел баг, открыл сундук и оказался заперт за ним</span>
-              <span class="note">Сайт · KosiAk47 · 5 декабря</span></a>
-        </li>
-    </ol>
-  </section>
-  </article><article class="card">
-    <p class="kicker">Обсуждение · X · 5 декабря</p>
-    <h3 class="headline">Условный пример: пост из X про босса-голема</h3>
-    <p class="byline">example_player</p>
-    <p class="marks"><span class="sample">УСЛОВНЫЙ ПРИМЕР</span></p>
-    <p class="summary">Выдуманный пример поста: автор заманивает босса-голема к фонтану лечения, но ожидание монстров портит настроение.</p>
     
     
      <section class="claims claims-opinion">
-      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
+      <ul>
+        <li>Долгое ожидание монстров, местами 20 часов и больше, давит на бесплатных игроков и вызывает плохие отзывы в Google Play. <span class="refs"><a class="ref" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">1</a></span></li>
+      </ul>
+    </section><section class="claims claims-author_says">
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
+      <ul>
+        <li>По оценке сервиса Diandian за 30 дней: около 1,75 млн загрузок и 16,28 млн долларов выручки. <span class="refs"><a class="ref" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">1</a></span></li><li>Реклама только за награду, без принудительных вставок. <span class="refs"><a class="ref" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: 月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？">1</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h3>Источники</h3>
+    <ol>
+      <li>
+          <a class="source" href="https://m.huxiu.com/article/4911608.html" rel="noopener noreferrer" target="_blank"><span class="link-title">月收入1600+万，小团队的“抓取吞噬”玩法凭什么在全球成为爆款？</span>
+              <span class="note">Сайт · 虎嗅 / 扬帆出海 · 7 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </details>
+  </article><article class="card" id="card-9">
+    <h2 class="headline">Условный пример: пост из X про босса-голема</h2>
+    <p class="gist">Выдуманный пример поста: автор заманивает босса-голема к фонтану лечения, но ожидание монстров портит настроение.</p>
+    <p class="meta">
+      <span class="facts">Обсуждение · X · 5 декабря</span>
+      <span class="badge badge-opinion">мнение</span>
+      
+      <span class="badge badge-sample">условный пример</span>
+    </p>
+    <a class="original" href="https://example.com/x/example_player/status/1" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Post about the golem boss">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    
+    
+    
+     <section class="claims claims-opinion">
+      <h3><span class="badge badge-opinion">мнение</span> <span class="note">оценка автора</span></h3>
       <ul>
         <li>Ожидание появления монстров портит впечатление. <span class="refs"><a class="ref" href="https://example.com/x/example_player/status/1" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Post about the golem boss">1</a></span></li>
       </ul>
     </section> <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://example.com/x/example_player/status/1" rel="noopener noreferrer" target="_blank"><span class="link-title">Post about the golem boss</span>
+          <a class="source" href="https://example.com/x/example_player/status/1" rel="noopener noreferrer" target="_blank"><span class="link-title">Post about the golem boss</span>
               <span class="note">X · example_player · 5 декабря</span></a>
         </li>
     </ol>
   </section>
-  </article><article class="card">
-    <p class="kicker">Видео · YouTube · 4 декабря</p>
-    <h3 class="headline">Гайд ViRoMax по Башне боссов</h3>
-    <p class="byline">ViRoMax</p>
-    
-    <p class="summary">Видео по очереди разбирает боссов Башни: сборки и тактику против Краба, Гидры, Викингов, Короля вампиров и Лича. Пересказ по таймкодам из описания.</p>
+  </details>
+  </article><article class="card" id="card-3">
+    <h2 class="headline">Гайд ViRoMax по Башне боссов</h2>
+    <p class="gist">Видео по очереди разбирает боссов Башни: сборки и тактику против Краба, Гидры, Викингов, Короля вампиров и Лича.</p>
+    <p class="meta">
+      <span class="facts">Видео · YouTube · 4 декабря</span>
+      <span class="badge badge-author_says">по словам автора</span>
+      
+      
+    </p>
+    <a class="original" href="https://www.youtube.com/watch?v=eTco-uyFoG4" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    <p>Видео по очереди разбирает боссов Башни: сборки и тактику против Краба, Гидры, Викингов, Короля вампиров и Лича. Пересказ по таймкодам из описания.</p>
     
     
      <section class="claims claims-author_says">
-      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">студия это не подтверждала</span></h4>
+      <h3><span class="badge badge-author_says">по словам автора</span> <span class="note">студия это не подтверждала</span></h3>
       <ul>
         <li>Против Краба на 10-м этаже нужна сборка с токсичным молотом. <span class="refs"><a class="ref" href="https://www.youtube.com/watch?v=eTco-uyFoG4" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика">1</a></span></li><li>Против Лича работает связка токсичного молота и щита Эгиды. <span class="refs"><a class="ref" href="https://www.youtube.com/watch?v=eTco-uyFoG4" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика">1</a></span></li>
       </ul>
     </section> <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://www.youtube.com/watch?v=eTco-uyFoG4" rel="noopener noreferrer" target="_blank"><span class="link-title">Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика</span>
+          <a class="source" href="https://www.youtube.com/watch?v=eTco-uyFoG4" rel="noopener noreferrer" target="_blank"><span class="link-title">Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика</span>
               <span class="note">YouTube · ViRoMax · 4 декабря</span></a>
         </li>
     </ol>
   </section>
-  </article><article class="card">
-    <p class="kicker">Гайд · Сайт · 30 ноября</p>
-    <h3 class="headline">Промокоды: подборка VK Play</h3>
-    <p class="byline">VK Play</p>
-    <p class="marks"><span class="stamp ">ТОЛЬКО ЗАГОЛОВОК</span></p>
-    <p class="summary">Известен только заголовок: VK Play обещает все рабочие промокоды на декабрь 2026. Текст не читали.</p>
+  </details>
+  </article><article class="card" id="card-7">
+    <h2 class="headline">Промокоды: подборка VK Play</h2>
+    <p class="gist">Известен только заголовок: VK Play обещает все рабочие промокоды на декабрь 2026.</p>
+    <p class="meta">
+      <span class="facts">Гайд · Сайт · 30 ноября</span>
+      
+      <span class="badge badge-title-only">только заголовок</span>
+      
+    </p>
+    <a class="original" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNVHZhWFR3akpVb2lKOWhpSE9BcTdNbjJaWFRWMHIyVGdFeXY3elNieFdFT1A1NWJqZmY1dXlwQ3BnX1RHVFZFdHZZZm9maGxvdDhBbVRpQy1aVjdwNWNXdFpyVlVwY0N1YlJ4WDMxWmVlZjBiTWM0OENENkFzSlpWcFJiczNSWktFd3NFVFcyVUo?oc=5" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: Коды Butcher Hero - все рабочие промокоды на декабрь 2026">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    <p>Известен только заголовок: VK Play обещает все рабочие промокоды на декабрь 2026. Текст не читали.</p>
     
     
       <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNVHZhWFR3akpVb2lKOWhpSE9BcTdNbjJaWFRWMHIyVGdFeXY3elNieFdFT1A1NWJqZmY1dXlwQ3BnX1RHVFZFdHZZZm9maGxvdDhBbVRpQy1aVjdwNWNXdFpyVlVwY0N1YlJ4WDMxWmVlZjBiTWM0OENENkFzSlpWcFJiczNSWktFd3NFVFcyVUo?oc=5" rel="noopener noreferrer" target="_blank"><span class="link-title">Коды Butcher Hero - все рабочие промокоды на декабрь 2026</span>
+          <a class="source" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNVHZhWFR3akpVb2lKOWhpSE9BcTdNbjJaWFRWMHIyVGdFeXY3elNieFdFT1A1NWJqZmY1dXlwQ3BnX1RHVFZFdHZZZm9maGxvdDhBbVRpQy1aVjdwNWNXdFpyVlVwY0N1YlJ4WDMxWmVlZjBiTWM0OENENkFzSlpWcFJiczNSWktFd3NFVFcyVUo?oc=5" rel="noopener noreferrer" target="_blank"><span class="link-title">Коды Butcher Hero - все рабочие промокоды на декабрь 2026</span>
               <span class="note">Сайт · VK Play · 30 ноября</span></a>
         </li>
     </ol>
   </section>
-  </article><article class="card">
-    <p class="kicker">Видео · YouTube · 26 ноября</p>
-    <h3 class="headline">Видеопроверка версии 2.1: «баг всё ещё работает»</h3>
-    <p class="byline">DarkGamePlay</p>
-    <p class="marks"><span class="stamp ">ТОЛЬКО ЗАГОЛОВОК</span></p>
-    <p class="summary">Известен только заголовок короткого видео: автор пишет, что проверил и баг не исправлен. Какой это баг, из заголовка не понять.</p>
+  </details>
+  </article><article class="card" id="card-8">
+    <h2 class="headline">Видеопроверка версии 2.1: «баг всё ещё работает»</h2>
+    <p class="gist">Известен только заголовок короткого видео: автор пишет, что проверил и баг не исправлен.</p>
+    <p class="meta">
+      <span class="facts">Видео · YouTube · 26 ноября</span>
+      
+      <span class="badge badge-title-only">только заголовок</span>
+      
+    </p>
+    <a class="original" href="https://www.youtube.com/shorts/wRyV54hss4g" rel="noopener noreferrer" target="_blank" aria-label="Оригинал: БАГ НЕ ПОФИКСИЛИ! Я ПРОВЕРИЛ - ОН ВСЁ ЕЩЁ РАБОТАЕТ! | Butcher Hero 2.1">Оригинал ↗</a>
+    <details class="more">
+    <summary>Подробнее</summary>
+    <p>Известен только заголовок короткого видео: автор пишет, что проверил и баг не исправлен. Какой это баг, из заголовка не понять.</p>
     
-    <p class="added"><strong>Что автор добавил от себя:</strong> Своя проверка версии 2.1. В описании обновления у студии сказано только про оптимизацию, исправления и стабильность.</p>
+    <p><strong>Что автор добавил от себя:</strong> Своя проверка версии 2.1. В описании обновления у студии сказано только про оптимизацию, исправления и стабильность.</p>
       <section class="originals">
-    <h4>Оригиналы</h4>
+    <h3>Источники</h3>
     <ol>
       <li>
-          <a class="original" href="https://www.youtube.com/shorts/wRyV54hss4g" rel="noopener noreferrer" target="_blank"><span class="link-title">БАГ НЕ ПОФИКСИЛИ! Я ПРОВЕРИЛ - ОН ВСЁ ЕЩЁ РАБОТАЕТ! | Butcher Hero 2.1</span>
+          <a class="source" href="https://www.youtube.com/shorts/wRyV54hss4g" rel="noopener noreferrer" target="_blank"><span class="link-title">БАГ НЕ ПОФИКСИЛИ! Я ПРОВЕРИЛ - ОН ВСЁ ЕЩЁ РАБОТАЕТ! | Butcher Hero 2.1</span>
               <span class="note">YouTube · DarkGamePlay · 26 ноября</span></a>
         </li>
     </ol>
   </section>
-  </article></div>
-     <section class="sources">
-    <h2>Проверка источников</h2>
+  </details>
+  </article></details>
+     <details class="fold sources">
+    <summary>Проверка источников</summary>
     <ul>
       <li class="check check-ok">
           <strong>Reddit (в демо проверка разыграна)</strong>
@@ -890,46 +1283,47 @@ footer {
           <span class="note">7 декабря в 23:00</span>
         </li>
     </ul>
-  </section> <details class="excluded">
+  </details> <details class="fold excluded">
     <summary>Отсеяно: 8</summary>
     <ul>
       <li>
           <p><strong>Канал студии</strong>: аккаунт студии: multicast-games</p>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yf6ybr/" rel="noopener noreferrer" target="_blank">The boss can wait. That chest looks promising. Loot first or boss first?</a>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yf6ybr/" rel="noopener noreferrer" target="_blank">The boss can wait. That chest looks promising. Loot first or boss first?</a>
     <span class="note">Reddit · multicast-games · 7 декабря</span> 
         </li><li>
           <p><strong>Канал студии</strong>: адрес сайта или канала студии</p>
-          <a class="original" href="https://t.me/butcherheroofficial/51" rel="noopener noreferrer" target="_blank">The boss can wait</a>
+          <a class="source" href="https://t.me/butcherheroofficial/51" rel="noopener noreferrer" target="_blank">The boss can wait</a>
     <span class="note">Сайт · Butcher Hero (Telegram) · 7 декабря</span> 
         </li><li>
           <p><strong>Канал студии</strong>: аккаунт студии: Butcher Hero Play</p>
-          <a class="original" href="https://www.youtube.com/watch?v=fW_2PiUkT7M" rel="noopener noreferrer" target="_blank">Stage 2. Butcher boards the ship. Captain Cactus would like a word.</a>
+          <a class="source" href="https://www.youtube.com/watch?v=fW_2PiUkT7M" rel="noopener noreferrer" target="_blank">Stage 2. Butcher boards the ship. Captain Cactus would like a word.</a>
     <span class="note">YouTube · Butcher Hero Play · 6 декабря</span> 
         </li><li>
           <p><strong>Канал студии</strong>: аккаунт студии: multicast-games</p>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tiw32g5b2e9/" rel="noopener noreferrer" target="_blank">Any news on the next update, new biomes and the mine?</a>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yaw2aw/_/19tiw32g5b2e9/" rel="noopener noreferrer" target="_blank">Any news on the next update, new biomes and the mine?</a>
     <span class="note">Reddit · multicast-games · 2 декабря</span> 
         </li><li>
           <p><strong>Канал студии</strong>: аккаунт студии: multicast-games</p>
-          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgwmbqtb9a9/" rel="noopener noreferrer" target="_blank">Only 1 common item</a>
+          <a class="source" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1y59429/_/19tgwmbqtb9a9/" rel="noopener noreferrer" target="_blank">Only 1 common item</a>
     <span class="note">Reddit · multicast-games · 1 декабря</span> 
         </li><li>
           <p><strong>Перепост</strong>: повторяет текст студии, совпадает 89%</p>
-          <a class="original" href="https://example.com/news/butcher-hero-2-1-3" rel="noopener noreferrer" target="_blank">Butcher Hero update 2.1.3</a>
-    <span class="note">Сайт · news mirror (example) · 13 ноября</span> <span class="sample">УСЛОВНЫЙ ПРИМЕР</span>
+          <a class="source" href="https://example.com/news/butcher-hero-2-1-3" rel="noopener noreferrer" target="_blank">Butcher Hero update 2.1.3</a>
+    <span class="note">Сайт · news mirror (example) · 13 ноября</span> <span class="badge badge-sample">условный пример</span>
         </li><li>
           <p><strong>Канал студии</strong>: адрес сайта или канала студии</p>
-          <a class="original" href="https://apps.apple.com/us/app/butcher-hero-monster-idle-rpg/id6757722046" rel="noopener noreferrer" target="_blank">Butcher Hero: Monster Idle RPG, version 2.1.3</a>
+          <a class="source" href="https://apps.apple.com/us/app/butcher-hero-monster-idle-rpg/id6757722046" rel="noopener noreferrer" target="_blank">Butcher Hero: Monster Idle RPG, version 2.1.3</a>
     <span class="note">Сайт · MULTICAST GAMES LIMITED · 12 ноября</span> 
         </li><li>
           <p><strong>Не про эту игру</strong>: речь о другом: «susan butcher»</p>
-          <a class="original" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNemdEdXNodXRjNUtCMGdPN0VlTVFReGRSY0VSVTZLb3l0QXpmNzRpdzk2UVpGaEtEOE1oUXQ5YWJNdkc2WWhzcnV2Mmoxcmg2c0ExdTE3WGFrczdUX1Z4bDRtejlJX2RCTjJnYV9DSk5GeXJ0UGRHRHNtTElLV2R2dG9R?oc=5" rel="noopener noreferrer" target="_blank">Granite &amp; Susan Butcher - Hero &amp; Heroine</a>
+          <a class="source" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNemdEdXNodXRjNUtCMGdPN0VlTVFReGRSY0VSVTZLb3l0QXpmNzRpdzk2UVpGaEtEOE1oUXQ5YWJNdkc2WWhzcnV2Mmoxcmg2c0ExdTE3WGFrczdUX1Z4bDRtejlJX2RCTjJnYV9DSk5GeXJ0UGRHRHNtTElLV2R2dG9R?oc=5" rel="noopener noreferrer" target="_blank">Granite &amp; Susan Butcher - Hero &amp; Heroine</a>
     <span class="note">Сайт · Iditarod · 19 октября</span> 
         </li>
     </ul>
   </details>
     <p class="note updated">Выпуск обновлён 7 декабря в 23:00</p>
+  </div></div>
   </main>
-      <footer>Редактор: мопс. Репортёр: утка. Выжимки делает ИИ, проверяйте по ссылкам на оригиналы.</footer>
+      <footer>Утка носит, мопс сортирует. Выжимки пишет ИИ, сверяйте с оригиналами.</footer>
     </body>
   </html>

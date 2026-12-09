@@ -7,9 +7,11 @@ import { QuotaExceededError, type AiProvider } from '../src/ai/types.ts';
 import type { Database } from '../src/db/database.ts';
 import { getIssue, getLatestIssue, listIssueDates } from '../src/db/issues.ts';
 import { seedDemo } from '../src/demo.ts';
-import type { RawItem } from '../src/domain/types.ts';
+import type { Card, Issue, RawItem } from '../src/domain/types.ts';
 import { createApp, type AppOptions } from '../src/web/app.ts';
-import { externalLink } from '../src/web/html.ts';
+import { brief, rankCards } from '../src/web/brief.ts';
+import { card } from '../src/web/card.ts';
+import { escapeHtml, externalLink } from '../src/web/html.ts';
 import { issuePage, type PageContext } from '../src/web/page.ts';
 import { createRunGate, type RunGate } from '../src/web/runGate.ts';
 import {
@@ -72,13 +74,13 @@ test('external text is escaped and only web links become anchors', async () => {
   assert.match(externalLink('https://example.com/a?b=1&c="', 'x').value, /href="https:\/\/example\.com\/a\?b=1&amp;c=%22"/);
 });
 
-test('a card shows stamps, sides, news and the filtered studio post', async () => {
+test('a card shows badges, sides, news and the filtered studio post', async () => {
   const db = memoryDb();
   await digest(db, [source([officialPost, hostile])], undefined, createStubAiProvider([hostileSummary]));
 
   const page = latestPage(db);
 
-  for (const text of ['МНЕНИЕ', 'БАГ', 'УСЛОВНЫЙ ПРИМЕР', 'О чём спорят', 'Отсеяно: 1', 'Канал студии']) {
+  for (const text of ['>мнение<', '>баг<', 'условный пример', 'О чём спорят', 'Отсеяно: 1', 'Канал студии']) {
     assert.ok(page.includes(text), text);
   }
   assert.ok(page.includes('проверено вживую'));
@@ -115,7 +117,7 @@ test('"no new publications" appears only when every live source was checked', as
   await digest(db, [source([independentReview]), brokenSource('reddit')], DAY_TWO);
   const partial = latestPage(db);
   assert.ok(!partial.includes('Новых публикаций нет'));
-  assert.ok(partial.includes('НЕ ПРОВЕРЕНО'));
+  assert.ok(partial.includes('не проверено'));
   assert.ok(partial.includes('HTTP 403'));
 });
 
@@ -132,7 +134,7 @@ test('the demo never claims a live check and shows the played outage and quota',
   }
   const latest = latestPage(db, view);
   assert.ok(latest.includes('квота ИИ исчерпана'));
-  assert.ok(latest.includes('НЕ ПРОВЕРЕНО'));
+  assert.ok(latest.includes('не проверено'));
   assert.ok(latest.includes('разыгран'));
 });
 
@@ -212,4 +214,126 @@ test('strangers cannot start a run', async (t) => {
 
   assert.equal((await post(guarded, { token: 'test-run-token' })).status, 303);
   assert.equal(runs, 1);
+});
+
+function sampleCard(id: number, over: Partial<Card> = {}): Card {
+  const url = `https://example.org/post/${id}`;
+  return {
+    topic_id: id,
+    title_ru: `Тема ${id}`,
+    summary_ru: 'Игроки обсуждают башню.',
+    kind: 'discussion',
+    platforms: ['reddit'],
+    authors: ['player'],
+    published_at: '2026-12-09T10:00:00Z',
+    links: [{ url, title: `Пост ${id}`, platform: 'reddit', author: 'player', published_at: '', added_on: '2026-12-09' }],
+    claims: [],
+    sides: [],
+    what_is_new: null,
+    author_added: null,
+    is_update: false,
+    title_only: false,
+    synthetic: false,
+    ...over,
+  };
+}
+
+const issueOf = (cards: Card[]): Issue => ({
+  date: '2026-12-09',
+  updatedAt: '2026-12-09T09:00:00Z',
+  aiStatus: 'ok',
+  aiNote: null,
+  verdict: 'has_publications',
+  cards,
+  queued: [],
+  excluded: [],
+  checks: [],
+});
+
+const cardIds = (page: string): number[] => [...page.matchAll(/id="card-(\d+)"/g)].map((match) => Number(match[1]));
+
+test('a summary is cut to its first sentence of at most 25 words', () => {
+  assert.equal(brief('Вышла версия 2.1.3 с новыми крюками. Игроки недовольны.'), 'Вышла версия 2.1.3 с новыми крюками.');
+  assert.equal(brief('Автор пишет: «баг всё ещё работает» уже 2,5 недели'), 'Автор пишет: «баг всё ещё работает» уже 2,5 недели');
+
+  const words = Array.from({ length: 30 }, (_, i) => `слово${i + 1}`);
+  const cut = brief(`${words.slice(0, 25).join(' ')}, ${words.slice(25).join(' ')}.`);
+  assert.equal(cut, `${words.slice(0, 25).join(' ')}…`);
+});
+
+test('bugs, confirmed facts and widely covered topics come first', () => {
+  const url = 'https://example.org/post/1';
+  const plain = sampleCard(1);
+  const wide = sampleCard(2, { links: [...sampleCard(2).links, ...sampleCard(3).links] });
+  const bug = sampleCard(4, { claims: [{ label: 'bug', text: 'Сундук не открывается.', refs: [url] }] });
+  const confirmed = sampleCard(5, {
+    claims: [
+      { label: 'fact', text: 'Патч вышел.', refs: [url] },
+      { label: 'bug', text: 'Герой застревает.', refs: [url] },
+    ],
+  });
+  const cards = [plain, wide, bug, confirmed];
+
+  assert.deepEqual(rankCards(cards).map((entry) => entry.topic_id), [5, 4, 2, 1]);
+  assert.deepEqual(cards.map((entry) => entry.topic_id), [1, 2, 4, 5]);
+});
+
+test('the default view holds seven cards, the rest waits behind "ещё N"', () => {
+  const issue = issueOf(Array.from({ length: 9 }, (_, i) => sampleCard(i + 1)));
+
+  const main = issuePage(context, issue, 1);
+  const full = issuePage(context, issue, 1, true);
+  const file = issuePage({ ...context, navigation: false }, issue, 1);
+
+  assert.equal(cardIds(main).length, 7);
+  assert.ok(main.includes('href="?all=1#rest">ещё 2</a>'));
+  assert.equal(cardIds(full).length, 9);
+  assert.ok(!full.includes('ещё 2'));
+  assert.equal(cardIds(file).length, 9);
+  assert.match(file, /<details class="fold rest"><summary>ещё 2<\/summary>/);
+
+  const lines = [...main.matchAll(/href="#card-(\d+)"/g)].map((match) => Number(match[1]));
+  assert.equal(lines.length, 5);
+  assert.ok(lines.every((id) => cardIds(main).includes(id)));
+});
+
+test('a closed card shows the title, one sentence, badges and one link', () => {
+  const url = 'https://example.org/post/1';
+  const data = sampleCard(1, {
+    summary_ru: 'Игроки спорят о донате. Второе предложение спрятано.',
+    claims: [{ label: 'opinion', text: 'Донат навязывают.', refs: [url] }],
+    sides: [{ position: 'Платить не нужно', arguments: ['Первый довод', 'Второй довод', 'Третий довод'], refs: [url] }],
+    title_only: true,
+  });
+
+  const markup = card(data, '2026-12-09').value;
+  const closed = markup.replace(/<details[\s\S]*<\/details>/, '');
+
+  for (const text of ['Тема 1', 'Игроки спорят о донате.', 'Обсуждение · Reddit', '>мнение<', 'только заголовок']) {
+    assert.ok(closed.includes(text), text);
+  }
+  assert.equal(closed.match(/<a /g)?.length, 1);
+  for (const text of ['Второе предложение', 'Донат навязывают', 'Платить не нужно', 'Источники']) {
+    assert.ok(!closed.includes(text) && markup.includes(text), text);
+  }
+  assert.ok(markup.includes('Второй довод'));
+  assert.ok(!markup.includes('Третий довод'));
+});
+
+test('the full view of an issue keeps every link to an original', async (t) => {
+  const db = memoryDb();
+  await seedDemo(db, config);
+  const url = await serve(t, { db });
+  const read = async (path: string): Promise<string> => (await fetch(`${url}${path}`)).text();
+  const { cards } = getIssue(db, '2026-12-07')!;
+
+  const main = await read('/issue/2026-12-07');
+  const full = await read('/issue/2026-12-07?all=1');
+
+  assert.ok(cards.length > 7);
+  assert.equal(cardIds(main).length, 7);
+  assert.equal(cardIds(full).length, cards.length);
+  for (const link of cards.flatMap((entry) => entry.links)) {
+    assert.ok(full.includes(`href="${escapeHtml(new URL(link.url).href)}"`), link.url);
+  }
 });
