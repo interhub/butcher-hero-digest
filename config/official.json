@@ -1,0 +1,27 @@
+{
+  "domains": ["multicastgames.com", "aimulticast.org", "butcher.go.link"],
+  "urlPrefixes": [
+    "youtube.com/@butcherheroplay",
+    "reddit.com/user/multicast-games",
+    "x.com/multicast_games",
+    "t.me/butcherheroofficial",
+    "discord.gg/vnesabrtff",
+    "facebook.com/butcherheroofficial",
+    "instagram.com/butcher_official_hero",
+    "tiktok.com/@multicast_games",
+    "store.steampowered.com/app/4744010",
+    "store.steampowered.com/news/app/4744010",
+    "apps.apple.com/us/app/butcher-hero-monster-idle-rpg",
+    "play.google.com/store/apps/details?id=com.multicastgames.butcher"
+  ],
+  "accounts": {
+    "reddit": ["multicast-games"],
+    "youtube": ["butcherheroplay", "UCCQfX0E5CQm-JsJxJSO-VZg"],
+    "x": ["multicast_games"],
+    "web": ["Multicast Games"]
+  },
+  "repost": {
+    "minOwnWords": 25,
+    "maxCopiedShare": 0.8
+  }
+}

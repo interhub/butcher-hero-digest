@@ -1,0 +1,13 @@
+{
+  "names": ["butcher hero", "butcherhero", "batcher hero", "бутчер хиро", "бутчерхиро"],
+  "identifiers": ["com.multicastgames.butcher", "id6757722046", "app/4744010"],
+  "trustedUrlPrefixes": ["reddit.com/r/butcherheroofficial", "reddit.com/r/butcherhero_hooknchew"],
+  "contextTerms": [
+    "game", "gameplay", "rpg", "idle", "hook", "chew", "monster", "boss", "chest", "tower", "farm", "gem",
+    "amulet", "guide", "tips", "android", "ios", "mobile", "steam", "walkthrough", "build", "promo code",
+    "игра", "игры", "гайд", "обзор", "прокачк", "босс", "сундук", "башн", "промокод", "билд", "обнов"
+  ],
+  "excludePhrases": [
+    "billy butcher", "jim butcher", "butcher hook", "mark butcher", "susan butcher", "the boys", "pudge", "dota"
+  ]
+}
