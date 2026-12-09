@@ -31,6 +31,11 @@ CREATE TABLE IF NOT EXISTS issue_cards (
   card TEXT NOT NULL,
   PRIMARY KEY (issue_date, topic_id)
 );
+CREATE TABLE IF NOT EXISTS issue_queue (
+  issue_date TEXT NOT NULL,
+  key TEXT NOT NULL,
+  PRIMARY KEY (issue_date, key)
+);
 CREATE TABLE IF NOT EXISTS counters (
   name TEXT PRIMARY KEY,
   value INTEGER NOT NULL

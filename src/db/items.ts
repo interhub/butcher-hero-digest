@@ -35,6 +35,14 @@ export function listQueued(db: Database): Item[] {
   return db.prepare('SELECT data FROM items WHERE topic_id IS NULL ORDER BY published_at, key').all().map(toItem);
 }
 
+/** What waited for a summary in a past issue, and what first seen that day still waits. */
+export function listIssueQueue(db: Database, date: string): Item[] {
+  const query = `SELECT data FROM items
+    WHERE key IN (SELECT key FROM issue_queue WHERE issue_date = ?) OR (topic_id IS NULL AND first_seen = ?)
+    ORDER BY published_at, key`;
+  return db.prepare(query).all(date, date).map(toItem);
+}
+
 export function countItemsFirstSeen(db: Database, date: string): number {
   return Number(db.prepare('SELECT COUNT(*) AS total FROM items WHERE first_seen = ?').get(date)?.total ?? 0);
 }

@@ -2,7 +2,7 @@ import type { RawItem } from '../domain/types.ts';
 import { normalizeText } from '../filters/text.ts';
 import { getText, type HttpOptions } from './http.ts';
 import { countWords, isRecent, truncate } from './text.ts';
-import type { SourceAdapter } from './types.ts';
+import { PartialSourceError, type SourceAdapter } from './types.ts';
 import { blocks, field } from './xml.ts';
 
 const TEXT_LIMIT = 2000;
@@ -204,6 +204,11 @@ export function createYoutubeAdapter({ config, names, since, now, ...http }: You
         .filter((item) => !config.officialChannels.includes(item.authorId ?? ''))
         .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
         .slice(0, config.maxVideos);
+      const [first] = feeds;
+      if (first?.status === 'rejected' && feeds.every((result) => result.status === 'rejected')) {
+        const { message } = first.reason as Error;
+        throw new PartialSourceError(`YouTube channel feeds failed: ${message}`, newest);
+      }
       return [...official, ...newest];
     },
   };

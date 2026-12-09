@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createStubAiProvider, type FixtureSummary } from '../src/ai/stub.ts';
-import type { AiProvider, AiRequest } from '../src/ai/types.ts';
+import { InvalidAiResponseError, type AiProvider, type AiRequest } from '../src/ai/types.ts';
 import { getIssue, listIssueDates } from '../src/db/issues.ts';
 import type { RawItem } from '../src/domain/types.ts';
 import { createFixtureAdapter } from '../src/sources/fixture.ts';
@@ -158,4 +158,79 @@ test('fixture adapter reads stored items', async () => {
 
   assert.equal(adapter.mode, 'saved');
   assert.ok(items.length > 0);
+});
+
+test('a long quote of the studio with enough own words is not a repost', async () => {
+  const filler = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}${i}`).join(' ');
+  const quote = filler('studio', 600);
+  const analysis: RawItem = { ...repost, text: `${quote} ${filler('own', 140)}` };
+
+  const issue = await digest(memoryDb(), [source([{ ...officialPost, text: quote }, analysis])]);
+
+  assert.deepEqual(
+    issue.excluded.map((item) => item.reason),
+    ['official'],
+  );
+  assert.equal(issue.queued.length, 1);
+});
+
+test('a past issue keeps its queue after the next day summarises it', async () => {
+  const db = memoryDb();
+  const first = await digest(db, [source([independentReview])], DAY_ONE, createStubAiProvider([]));
+
+  const second = await digest(db, [source([])], DAY_TWO);
+
+  assert.equal(second.cards.length, 1);
+  assert.equal(second.queued.length, 0);
+  assert.equal(first.queued.length, 1);
+  assert.deepEqual(getIssue(db, first.date)?.queued, first.queued);
+});
+
+test('a side of a debate without a real reference is not shown', async () => {
+  const summary: FixtureSummary = {
+    ...reviewSummary,
+    sides: [
+      { position: 'Башню надо ослабить', arguments: [], urls: [independentReview.url] },
+      { position: 'Всё честно', arguments: ['Выдумано'], urls: ['https://example.com/invented'] },
+    ],
+  };
+
+  const issue = await digest(memoryDb(), [source([independentReview])], DAY_ONE, createStubAiProvider([summary]));
+
+  assert.deepEqual(
+    issue.cards[0]?.sides.map((side) => side.position),
+    ['Башню надо ослабить'],
+  );
+});
+
+test('a batch with a broken answer stays queued and the next batches are summarised', async () => {
+  const working = oneTopicAi(['', 'Башня сложная.']);
+  let calls = 0;
+  const ai: AiProvider = {
+    name: 'broken-first',
+    analyze: async (request) => {
+      calls += 1;
+      const answer = await working.ai.analyze(request);
+      if (calls === 1) throw new InvalidAiResponseError('broken');
+      return answer;
+    },
+  };
+
+  const issue = await digest(memoryDb(), [source(twoBatches)], DAY_ONE, ai);
+
+  assert.equal(issue.aiStatus, 'failed');
+  assert.equal(issue.cards[0]?.links.length, 1);
+  assert.equal(issue.queued.length, 12);
+});
+
+test('materials with only a title do not replace the summary of a card', async () => {
+  const { ai } = oneTopicAi(['Башня сложная.', 'Один пост прочитать не удалось.']);
+  const bare: RawItem = { ...independentReview, url: 'https://news.example/butcher-hero', text: '' };
+  const db = memoryDb();
+
+  await digest(db, [source([independentReview])], DAY_ONE, ai);
+  const second = await digest(db, [source([bare])], DAY_TWO, ai);
+
+  assert.equal(second.cards[0]?.summary_ru, 'Башня сложная.');
+  assert.equal(second.cards[0]?.links.length, 2);
 });

@@ -54,6 +54,6 @@ export function repostReason(item: RawItem, officialItems: RawItem[], official: 
     const sameTitle = officialItems.some((entry) => normalizeText(entry.title) === title);
     return title && sameTitle ? 'same title as an official post' : null;
   }
-  const isCopy = copiedShare >= maxCopiedShare || (copiedShare >= 0.5 && ownWords < minOwnWords);
+  const isCopy = copiedShare >= maxCopiedShare && ownWords < minOwnWords;
   return isCopy ? `repeats official text (${Math.round(copiedShare * 100)}% copied)` : null;
 }

@@ -6,7 +6,7 @@ import { canonicalUrl } from '../dedupe/canonicalUrl.ts';
 import type { ExclusionReason, Item, RawItem, SourceCheck } from '../domain/types.ts';
 import { officialChannelReason, repostReason } from '../filters/official.ts';
 import { irrelevanceReason } from '../filters/relevance.ts';
-import type { SourceAdapter } from '../sources/types.ts';
+import { PartialSourceError, type SourceAdapter } from '../sources/types.ts';
 
 /** How many studio posts reposts are compared with. */
 const OFFICIAL_CORPUS = 200;
@@ -19,14 +19,16 @@ interface Fetched {
 /** A failing source is reported in its check and never stops the others. */
 async function fetchSource(source: SourceAdapter, now: Date): Promise<Fetched> {
   const base = { sourceId: source.id, title: source.title, mode: source.mode, checkedAt: now.toISOString() };
+  const identify = (raw: RawItem[]): Fetched['items'] =>
+    raw.map((item) => ({ ...item, key: canonicalUrl(item.url), sourceId: source.id }));
   try {
-    const raw: RawItem[] = await source.fetch();
-    const items = raw.map((item) => ({ ...item, key: canonicalUrl(item.url), sourceId: source.id }));
+    const items = identify(await source.fetch());
     const status = source.mode === 'live' ? 'ok' : 'saved_only';
     return { check: { ...base, status, found: items.length, error: null }, items };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return { check: { ...base, status: 'failed', found: 0, error: message }, items: [] };
+    const items = identify(error instanceof PartialSourceError ? error.items : []);
+    return { check: { ...base, status: 'failed', found: items.length, error: message }, items };
   }
 }
 

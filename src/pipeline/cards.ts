@@ -42,7 +42,11 @@ export function buildCard({ topicId, previous, createdOn, date, topic, items, ur
     .map((claim) => ({ ...claim, refs: resolveRefs(claim.refs, urlByRef) }))
     // A claim nobody can verify is not shown.
     .filter((claim) => claim.refs.length > 0);
-  const sides = topic.sides.map((side) => ({ ...side, refs: resolveRefs(side.refs, urlByRef) }));
+  const sides = topic.sides
+    .map((side) => ({ ...side, refs: resolveRefs(side.refs, urlByRef) }))
+    .filter((side) => side.refs.length > 0);
+  // A title alone says nothing that could change a written summary.
+  const titlesOnly = items.every((item) => !item.text.trim());
   const updatedToday = previous?.links.some((link) => link.added_on === date) ?? false;
   const whatIsNew = topic.what_is_new ?? (updatedToday ? (previous?.what_is_new ?? null) : null);
   const isUpdate = createdOn < date;
@@ -50,7 +54,7 @@ export function buildCard({ topicId, previous, createdOn, date, topic, items, ur
   return {
     topic_id: topicId,
     title_ru: previous?.title_ru ?? topic.title_ru,
-    summary_ru: topic.summary_ru,
+    summary_ru: previous && titlesOnly ? previous.summary_ru : topic.summary_ru,
     kind: previous?.kind ?? topic.kind,
     platforms: [...new Set(links.map((link) => link.platform))],
     authors: [...new Set(links.map((link) => link.author).filter(Boolean))],
@@ -61,7 +65,7 @@ export function buildCard({ topicId, previous, createdOn, date, topic, items, ur
     what_is_new: isUpdate ? whatIsNew : null,
     author_added: topic.author_added ?? previous?.author_added ?? null,
     is_update: isUpdate,
-    title_only: (previous?.title_only ?? true) && items.every((item) => !item.text.trim()),
+    title_only: (previous?.title_only ?? true) && titlesOnly,
     synthetic: (previous?.synthetic ?? false) || items.some((item) => item.synthetic === true),
   };
 }

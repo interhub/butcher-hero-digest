@@ -23,7 +23,7 @@ export function trouble(issue: Issue, assets: string): SafeHtml | null {
     <h2>${heading}</h2>
     ${quota ? html`<p>Новые материалы ждут выжимки, прежние карточки на месте.</p>` : null}
     ${unset ? html`<p>Выжимок нет, найденные материалы ждут в очереди ссылками.</p>` : null}
-    ${broken ? html`<p><strong>Выжимки не сделаны.</strong> Их доделает следующий запуск.</p>` : null}
+    ${broken ? html`<p><strong>Не все выжимки сделаны.</strong> Остальные доделает следующий запуск.</p>` : null}
     ${(quota || unset || broken) && issue.aiNote ? html`<p class="note">${shorten(issue.aiNote)}</p>` : null}
     ${failed.length
       ? html`<h3>Не проверены источники</h3>

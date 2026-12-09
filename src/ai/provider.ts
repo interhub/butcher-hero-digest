@@ -2,7 +2,7 @@ import type { Database } from '../db/database.ts';
 import type { Fetch } from '../sources/http.ts';
 import { createGeminiProvider, DEFAULT_GEMINI_MODEL } from './gemini.ts';
 import type { ProviderOptions } from './http.ts';
-import { limitedFetch } from './limit.ts';
+import { limitedFetch, readCallLimit } from './limit.ts';
 import {
   createOpenAiProvider,
   createOpenRouterProvider,
@@ -55,6 +55,7 @@ export interface ProviderEnvOptions {
 }
 
 export function createAiProvider({ db, env = process.env, fetch }: ProviderEnvOptions): AiProvider {
+  const limit = readCallLimit(env);
   const wanted = env.AI_PROVIDER?.trim().toLowerCase();
   if (wanted && !isProviderName(wanted)) {
     return unavailable(`ИИ не настроен: неизвестное значение AI_PROVIDER «${wanted}»`);
@@ -66,7 +67,6 @@ export function createAiProvider({ db, env = process.env, fetch }: ProviderEnvOp
   const provider = PROVIDERS[name];
   const apiKey = env[provider.key];
   if (!apiKey) return unavailable(`ИИ не настроен: задайте ${provider.key}`);
-  const limit = Number(env.AI_CALL_LIMIT) || 0;
   return provider.create({
     apiKey,
     model: env[provider.model] || provider.defaultModel,

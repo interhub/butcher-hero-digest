@@ -8,6 +8,7 @@ import { createOpenAiProvider, createOpenRouterProvider } from '../src/ai/openai
 import { createAiProvider } from '../src/ai/provider.ts';
 import { InvalidAiResponseError, QuotaExceededError, type AiRequest } from '../src/ai/types.ts';
 import { openDatabase } from '../src/db/database.ts';
+import { readSettings } from '../src/web/settings.ts';
 import { digest, independentReview, memoryDb, source } from './helpers.ts';
 
 const request: AiRequest = {
@@ -92,6 +93,15 @@ test('without a key materials wait in the queue and the issue says AI is not con
   assert.equal(issue.queued.length, 1);
   assert.equal(issue.aiStatus, 'not_configured');
   assert.match(issue.aiNote ?? '', /ИИ не настроен/);
+});
+
+test('a typo in AI_CALL_LIMIT is a startup error, not a removed limit', () => {
+  const db = memoryDb();
+  for (const value of ['3O', '-1', '2.5']) {
+    assert.throws(() => createAiProvider({ db, env: { AI_CALL_LIMIT: value } }), /AI_CALL_LIMIT/);
+    assert.throws(() => readSettings({ AI_CALL_LIMIT: value }, []), /AI_CALL_LIMIT/);
+  }
+  assert.doesNotThrow(() => readSettings({ AI_CALL_LIMIT: '0' }, []));
 });
 
 test('AI_CALL_LIMIT is counted in the database across restarts and stops requests', async () => {

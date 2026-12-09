@@ -1,4 +1,12 @@
-import { AiNotConfiguredError, QuotaExceededError, type AiMaterial, type AiProvider, type AiRequest, type AiTopic } from '../ai/types.ts';
+import {
+  AiNotConfiguredError,
+  InvalidAiResponseError,
+  QuotaExceededError,
+  type AiMaterial,
+  type AiProvider,
+  type AiRequest,
+  type AiTopic,
+} from '../ai/types.ts';
 import { parseAiResponse } from '../ai/validate.ts';
 import { transaction, type Database } from '../db/database.ts';
 import { assignTopic, listExcludedByReason, listQueued } from '../db/items.ts';
@@ -92,11 +100,15 @@ function applyTopics(db: Database, date: string, batch: Item[], request: AiReque
   });
 }
 
-/** One request per batch. After an AI failure the rest stays queued and saved cards are untouched. */
+/**
+ * One request per batch. A batch with a broken answer stays queued and the next ones still go,
+ * any other AI failure stops the run. Saved cards are never lost.
+ */
 export async function analyzeQueue(db: Database, ai: AiProvider, date: string): Promise<AnalysisResult> {
   const queued = listQueued(db);
   if (!queued.length) return { status: 'not_needed', note: null };
 
+  let brokenAnswer: string | null = null;
   for (let start = 0; start < queued.length; start += BATCH_SIZE) {
     const batch = queued.slice(start, start + BATCH_SIZE);
     const request = buildRequest(db, batch);
@@ -104,11 +116,16 @@ export async function analyzeQueue(db: Database, ai: AiProvider, date: string): 
     try {
       topics = parseAiResponse(keepKnownSummaries(db, await ai.analyze(request))).topics;
     } catch (error) {
+      if (error instanceof InvalidAiResponseError) {
+        brokenAnswer = error.message;
+        continue;
+      }
       return { status: failureStatus(error), note: error instanceof Error ? error.message : String(error) };
     }
     applyTopics(db, date, batch, request, topics);
   }
 
+  if (brokenAnswer) return { status: 'failed', note: brokenAnswer };
   const left = listQueued(db).length;
   return { status: 'ok', note: left ? `Materials left without a summary: ${left}` : null };
 }

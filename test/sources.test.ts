@@ -5,7 +5,7 @@ import { irrelevanceReason } from '../src/filters/relevance.ts';
 import { createLiveSources, loadSourcesConfig } from '../src/sources/live.ts';
 import { parseBingNews, parseGoogleNews } from '../src/sources/news.ts';
 import { createRedditAdapter, createRequestQueue } from '../src/sources/reddit.ts';
-import { ageToDate, parseChannelFeed } from '../src/sources/youtube.ts';
+import { ageToDate, createYoutubeAdapter, parseChannelFeed } from '../src/sources/youtube.ts';
 import type { RawItem } from '../src/domain/types.ts';
 import { config, digest, memoryDb } from './helpers.ts';
 
@@ -121,4 +121,66 @@ test('unreachable sources become failed checks and X is only saved data', async 
   for (const check of issue.checks) {
     assert.equal(check.status, check.sourceId === 'x' ? 'saved_only' : 'failed', check.sourceId);
   }
+});
+
+test('Reddit: the newest comments win over longer stored ones, older pages are read', async () => {
+  const seconds = Date.parse('2026-12-09T10:00:00Z') / 1000;
+  const words = (count: number) => Array.from({ length: count }, () => 'word').join(' ');
+  const comment = (index: number, body: string) => ({
+    id: `c${index}`,
+    link_id: 't3_old1',
+    author: 'player',
+    created_utc: seconds - index,
+    body,
+  });
+  // The first page holds a new 40-word comment, longer older ones and noise.
+  const first = Array.from({ length: 100 }, (_, i) => comment(i, i === 0 ? words(40) : words(i < 5 ? 200 : 2)));
+  let olderFails = false;
+  const adapter = createRedditAdapter({
+    subreddit: { name: 'ButcherHero_HooknChew', maxPosts: 5, maxComments: 6 },
+    since: new Date('2026-11-09T00:00:00Z'),
+    officialAccounts: [],
+    queue: createRequestQueue(0),
+    fetch: async (url) => {
+      if (String(url).includes('posts/search')) return Response.json({ data: [] });
+      if (String(url).includes('posts/ids')) return Response.json({ data: [{ id: 'old1', title: 'Old thread' }] });
+      if (!String(url).includes('before=')) return Response.json({ data: first });
+      if (olderFails) return new Response('', { status: 500 });
+      return Response.json({ data: [comment(100, words(20)), comment(101, words(20))] });
+    },
+  });
+
+  const items = await adapter.fetch();
+  assert.deepEqual(
+    items.map((entry) => entry.url.split('/').at(-2)),
+    ['c0', 'c1', 'c2', 'c3', 'c4', 'c100'],
+  );
+
+  olderFails = true;
+  const issue = await digest(memoryDb(), [adapter]);
+  assert.equal(issue.checks[0]?.status, 'failed');
+  assert.equal(issue.checks[0]?.found, 5);
+});
+
+test('YouTube with every channel feed down is not checked, but videos of the search are kept', async () => {
+  const renderer = {
+    videoId: 'found000001',
+    title: { simpleText: 'Butcher Hero tower guide' },
+    publishedTimeText: { simpleText: '1 day ago' },
+  };
+  const page = `<script>var ytInitialData = ${JSON.stringify({ videoRenderer: renderer })};</script>`;
+  const adapter = createYoutubeAdapter({
+    config: { ...loadSourcesConfig().youtube, queries: [{ q: 'butcher hero', gl: 'US' }] },
+    names: config.game.names,
+    since: new Date('2026-11-09T00:00:00Z'),
+    now: new Date('2026-12-09T12:00:00Z'),
+    fetch: async (url) => (String(url).includes('/results') ? new Response(page) : new Response('', { status: 500 })),
+  });
+
+  const issue = await digest(memoryDb(), [adapter]);
+
+  assert.equal(issue.checks[0]?.status, 'failed');
+  assert.match(issue.checks[0]?.error ?? '', /channel feeds failed/);
+  assert.equal(issue.checks[0]?.found, 1);
+  assert.equal(issue.cards.length + issue.queued.length, 1);
 });

@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { readCallLimit } from '../ai/limit.ts';
 
 export interface Settings {
   demo: boolean;
@@ -24,6 +25,8 @@ function integer(name: string, value: string | undefined, fallback: number, max:
 /** Server settings from the environment; empty variables count as unset. */
 export function readSettings(env: NodeJS.ProcessEnv = process.env, argv: string[] = process.argv): Settings {
   const demo = argv.includes('--demo') || env.DEMO === '1';
+  // The provider is created only at the first run, a wrong limit must stop the server at start.
+  readCallLimit(env);
   return {
     demo,
     host: env.HOST || '127.0.0.1',

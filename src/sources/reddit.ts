@@ -1,14 +1,15 @@
 import type { RawItem } from '../domain/types.ts';
 import { getJson, HttpError, type HttpOptions } from './http.ts';
 import { countWords, decodeEntities, isRecent, truncate } from './text.ts';
-import type { SourceAdapter } from './types.ts';
+import { PartialSourceError, type SourceAdapter } from './types.ts';
 
 const API = 'https://arctic-shift.photon-reddit.com/api';
 const PAGE = 100;
 const TEXT_LIMIT = 3000;
 /** Shorter comments rarely carry an argument. */
 const MIN_COMMENT_WORDS = 12;
-const COMMENTS_PER_THREAD = 4;
+/** The busiest subreddit gets about two pages of comments a day. */
+const COMMENT_PAGES = 4;
 /** Arctic Shift answers 422 or 429 when asked too often. */
 const RETRY_STATUSES = [422, 429, 502, 503];
 const RETRY_PAUSES_MS = [5000, 15_000];
@@ -99,32 +100,47 @@ function toPost(post: Post, subreddit: string): RawItem {
   };
 }
 
-/** Longest comments of the most active threads first, a few per thread. */
-function pickComments(comments: Comment[], limit: number): Comment[] {
-  const threads = new Map<string, Comment[]>();
-  for (const comment of comments) {
-    threads.set(comment.link_id, [...(threads.get(comment.link_id) ?? []), comment]);
-  }
-  return [...threads.values()]
-    .sort((a, b) => b.length - a.length)
-    .flatMap((thread) => thread.sort((a, b) => b.body.length - a.body.length).slice(0, COMMENTS_PER_THREAD))
-    .slice(0, limit);
-}
-
-async function fetchComments(posts: Post[], options: RedditOptions): Promise<RawItem[]> {
+/** Newest substantive comments: pages back until the cap, the lookback window or the page limit. */
+async function newestComments(options: RedditOptions): Promise<{ picked: Comment[]; failure: Error | null }> {
   const { name, maxComments } = options.subreddit;
   const official = new Set(options.officialAccounts.map((account) => account.toLowerCase()));
-  // The date filter of the API often times out, so the newest page is filtered here.
-  const fresh = await api<Comment>(`comments/search?subreddit=${name}&limit=${PAGE}&sort=desc`, options);
-  const substantive = fresh.filter(
-    (comment) =>
-      comment.author !== 'AutoModerator' &&
-      !official.has(comment.author.toLowerCase()) &&
-      !isRemoved(comment.body) &&
-      countWords(comment.body) >= MIN_COMMENT_WORDS &&
-      isRecent(toIso(comment.created_utc), options.since),
-  );
-  const picked = pickComments(substantive, maxComments);
+  const found: Comment[] = [];
+  let failure: Error | null = null;
+  let before = '';
+  for (let page = 0; page < COMMENT_PAGES && found.length < maxComments; page += 1) {
+    let batch: Comment[];
+    try {
+      // The date filter of the API often times out, so only older pages use it and the window is checked here.
+      batch = await api<Comment>(`comments/search?subreddit=${name}&limit=${PAGE}&sort=desc${before}`, options);
+    } catch (error) {
+      if (!page) throw error;
+      failure = error as Error;
+      break;
+    }
+    found.push(
+      ...batch.filter(
+        (comment) =>
+          comment.author !== 'AutoModerator' &&
+          !official.has(comment.author.toLowerCase()) &&
+          !isRemoved(comment.body) &&
+          countWords(comment.body) >= MIN_COMMENT_WORDS &&
+          isRecent(toIso(comment.created_utc), options.since),
+      ),
+    );
+    const oldest = batch.at(-1);
+    if (batch.length < PAGE || !oldest || !isRecent(toIso(oldest.created_utc), options.since)) break;
+    before = `&before=${oldest.created_utc}`;
+  }
+  const picked = found.sort((a, b) => b.created_utc - a.created_utc).slice(0, maxComments);
+  return { picked, failure };
+}
+
+async function fetchComments(
+  posts: Post[],
+  options: RedditOptions,
+): Promise<{ items: RawItem[]; failure: Error | null }> {
+  const { name } = options.subreddit;
+  const { picked, failure } = await newestComments(options);
 
   const titles = new Map(posts.map((post) => [`t3_${post.id}`, post.title]));
   // Threads older than the posts page: ask for their titles.
@@ -135,7 +151,7 @@ async function fetchComments(posts: Post[], options: RedditOptions): Promise<Raw
     }
   }
 
-  return picked.map((comment) => ({
+  const items = picked.map((comment) => ({
     url: `${threadUrl(name, comment.link_id.replace('t3_', ''))}_/${comment.id}/`,
     platform: 'reddit' as const,
     title: decodeEntities(titles.get(comment.link_id) ?? 'Reddit thread'),
@@ -143,6 +159,7 @@ async function fetchComments(posts: Post[], options: RedditOptions): Promise<Raw
     author: comment.author,
     publishedAt: toIso(comment.created_utc),
   }));
+  return { items, failure };
 }
 
 /** New posts of one subreddit and fresh comments, including ones in old threads. */
@@ -165,7 +182,12 @@ export function createRedditAdapter(options: RedditOptions): SourceAdapter {
       const players = alive.filter((post) => !official.has(post.author.toLowerCase())).slice(0, maxPosts);
       const items = [...studio, ...players].map((post) => toPost(post, name));
       if (!maxComments) return items;
-      return [...items, ...(await fetchComments(posts, options))];
+      const comments = await fetchComments(posts, options);
+      const all = [...items, ...comments.items];
+      if (comments.failure) {
+        throw new PartialSourceError(`Older Reddit comments were not loaded: ${comments.failure.message}`, all);
+      }
+      return all;
     },
   };
 }
