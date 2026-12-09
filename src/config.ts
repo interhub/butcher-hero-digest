@@ -8,6 +8,8 @@ export interface GameConfig {
   trustedUrlPrefixes: string[];
   contextTerms: string[];
   excludePhrases: string[];
+  /** Other games of the studio: a material headlined by one of them is not about ours. */
+  otherGames: string[];
 }
 
 export interface OfficialConfig {

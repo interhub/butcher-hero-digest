@@ -1,0 +1,31 @@
+{
+  "reddit": {
+    "pauseMs": 3000,
+    "subreddits": [
+      { "name": "ButcherHero_HooknChew", "maxPosts": 16, "maxComments": 16 },
+      { "name": "ButcherHeroOfficial", "maxPosts": 10, "maxComments": 6 },
+      { "name": "ButcherHero", "maxPosts": 4, "maxComments": 0 }
+    ]
+  },
+  "youtube": {
+    "queries": [
+      { "q": "\"butcher hero\" game", "gl": "US" },
+      { "q": "butcher hero hook n chew", "gl": "US" },
+      { "q": "Butcher hero гайд", "gl": "US" }
+    ],
+    "channels": ["UCoIYmBQNvtpRwUdJzjbeuCw", "UCk7hFZrrU670YOZt6atFHZA", "UCegDy2wnV1FjOM4BBhVCCKA"],
+    "officialChannels": ["UCCQfX0E5CQm-JsJxJSO-VZg"],
+    "maxChannels": 12,
+    "maxVideos": 16
+  },
+  "news": {
+    "maxItems": 12,
+    "googleNews": [
+      "https://news.google.com/rss/search?q=%22Butcher+Hero%22&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=%22Butcher+Hero%22&hl=ru&gl=RU&ceid=RU:ru"
+    ],
+    "bingNews": ["https://www.bing.com/news/search?q=%22Butcher+Hero%22&format=rss"],
+    "sites": [{ "id": "check-app", "title": "Check-App", "url": "https://www.check-app.de/?s=butcher+hero&feed=rss2" }]
+  },
+  "appStore": { "appId": "6757722046", "countries": ["us", "ru"], "maxPerCountry": 6 }
+}

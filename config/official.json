@@ -2,23 +2,32 @@
   "domains": ["multicastgames.com", "aimulticast.org", "butcher.go.link"],
   "urlPrefixes": [
     "youtube.com/@butcherheroplay",
+    "youtube.com/channel/UCCQfX0E5CQm-JsJxJSO-VZg",
     "reddit.com/user/multicast-games",
+    "reddit.com/u/multicast-games",
     "x.com/multicast_games",
+    "twitter.com/multicast_games",
     "t.me/butcherheroofficial",
+    "t.me/s/butcherheroofficial",
     "discord.gg/vnesabrtff",
+    "discord.com/invite/vnesabrtff",
+    "vk.ru/butcherheroofficial",
+    "vk.com/butcherheroofficial",
     "facebook.com/butcherheroofficial",
     "instagram.com/butcher_official_hero",
     "tiktok.com/@multicast_games",
     "store.steampowered.com/app/4744010",
     "store.steampowered.com/news/app/4744010",
     "apps.apple.com/us/app/butcher-hero-monster-idle-rpg",
-    "play.google.com/store/apps/details?id=com.multicastgames.butcher"
+    "apps.apple.com/us/developer/multicast-games-limited/id1597996449",
+    "play.google.com/store/apps/details?id=com.multicastgames.butcher",
+    "play.google.com/store/apps/developer?id=MULTICAST+GAMES",
+    "play.google.com/store/apps/dev?id=8879742639795815518"
   ],
   "accounts": {
     "reddit": ["multicast-games"],
-    "youtube": ["butcherheroplay", "UCCQfX0E5CQm-JsJxJSO-VZg"],
-    "x": ["multicast_games"],
-    "web": ["Multicast Games"]
+    "youtube": ["butcherheroplay", "Butcher Hero Play", "UCCQfX0E5CQm-JsJxJSO-VZg"],
+    "x": ["multicast_games"]
   },
   "repost": {
     "minOwnWords": 25,

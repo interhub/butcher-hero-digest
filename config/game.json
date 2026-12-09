@@ -1,13 +1,24 @@
 {
-  "names": ["butcher hero", "butcherhero", "batcher hero", "бутчер хиро", "бутчерхиро"],
+  "names": [
+    "butcher hero", "butcherhero", "batcher hero", "hook n chew", "hooknchew", "бутчер хиро", "бутчерхиро",
+    "герой мясник"
+  ],
   "identifiers": ["com.multicastgames.butcher", "id6757722046", "app/4744010"],
-  "trustedUrlPrefixes": ["reddit.com/r/butcherheroofficial", "reddit.com/r/butcherhero_hooknchew"],
+  "trustedUrlPrefixes": [
+    "reddit.com/r/butcherheroofficial",
+    "reddit.com/r/butcherhero_hooknchew",
+    "reddit.com/r/butcherhero"
+  ],
   "contextTerms": [
     "game", "gameplay", "rpg", "idle", "hook", "chew", "monster", "boss", "chest", "tower", "farm", "gem",
-    "amulet", "guide", "tips", "android", "ios", "mobile", "steam", "walkthrough", "build", "promo code",
-    "игра", "игры", "гайд", "обзор", "прокачк", "босс", "сундук", "башн", "промокод", "билд", "обнов"
+    "amulet", "guide", "tips", "android", "ios", "mobile", "steam", "walkthrough", "build", "promo code", "codes",
+    "island", "новичк", "сери", "map", "level", "weapon", "update", "cheat", "hack", "топор", "уровен", "оружи", "прохожд",
+    "игра", "игры", "гайд", "обзор", "прокачк", "босс", "сундук", "башн", "промокод", "код", "билд",
+    "обнов"
   ],
   "excludePhrases": [
-    "billy butcher", "jim butcher", "butcher hook", "mark butcher", "susan butcher", "the boys", "pudge", "dota"
-  ]
+    "billy butcher", "jim butcher", "butcher hook", "mark butcher", "susan butcher", "abdullah the butcher",
+    "the boys", "pudge", "dota", "пудж", "дота", "heroes of the storm", "iditarod"
+  ],
+  "otherGames": ["devour idle"]
 }
