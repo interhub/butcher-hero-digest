@@ -2,8 +2,8 @@
   "reddit": {
     "pauseMs": 3000,
     "subreddits": [
-      { "name": "ButcherHero_HooknChew", "maxPosts": 16, "maxComments": 200 },
-      { "name": "ButcherHeroOfficial", "maxPosts": 10, "maxComments": 60 },
+      { "name": "ButcherHero_HooknChew", "maxPosts": 16, "maxComments": 30, "commentDays": 3 },
+      { "name": "ButcherHeroOfficial", "maxPosts": 10, "maxComments": 10, "commentDays": 3 },
       { "name": "ButcherHero", "maxPosts": 4, "maxComments": 0 }
     ]
   },

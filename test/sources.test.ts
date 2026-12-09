@@ -184,3 +184,31 @@ test('YouTube with every channel feed down is not checked, but videos of the sea
   assert.equal(issue.checks[0]?.found, 1);
   assert.equal(issue.cards.length + issue.queued.length, 1);
 });
+
+test('Reddit: comments older than commentDays are skipped inside the lookback window', async () => {
+  const day = 86_400;
+  const now = Math.floor(Date.now() / 1000);
+  const comment = (id: string, ageDays: number) => ({
+    id,
+    link_id: 't3_t1',
+    body: 'word '.repeat(20),
+    author: 'player',
+    created_utc: now - ageDays * day,
+  });
+  const adapter = createRedditAdapter({
+    subreddit: { name: 'ButcherHero_HooknChew', maxPosts: 5, maxComments: 10, commentDays: 3 },
+    since: new Date((now - 30 * day) * 1000),
+    officialAccounts: [],
+    queue: createRequestQueue(0),
+    fetch: async (input) => {
+      const url = String(input);
+      if (url.includes('comments/search')) return Response.json({ data: [comment('fresh', 1), comment('stale', 5)] });
+      if (url.includes('posts/ids')) return Response.json({ data: [{ id: 't1', title: 'Thread' }] });
+      return Response.json({ data: [] });
+    },
+  });
+
+  const items = await adapter.fetch();
+
+  assert.deepEqual(items.map((item) => item.url.split('/').at(-2)), ['fresh']);
+});

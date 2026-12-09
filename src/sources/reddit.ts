@@ -18,6 +18,8 @@ export interface SubredditConfig {
   name: string;
   maxPosts: number;
   maxComments: number;
+  /** Comments older than this are skipped even inside the lookback window. */
+  commentDays?: number;
 }
 
 export interface RedditOptions extends HttpOptions {
@@ -102,7 +104,9 @@ function toPost(post: Post, subreddit: string): RawItem {
 
 /** Newest substantive comments: pages back until the cap, the lookback window or the page limit. */
 async function newestComments(options: RedditOptions): Promise<{ picked: Comment[]; failure: Error | null }> {
-  const { name, maxComments } = options.subreddit;
+  const { name, maxComments, commentDays } = options.subreddit;
+  const floor = commentDays ? Date.now() - commentDays * 86_400_000 : 0;
+  const since = new Date(Math.max(options.since.getTime(), floor));
   const official = new Set(options.officialAccounts.map((account) => account.toLowerCase()));
   const found: Comment[] = [];
   let failure: Error | null = null;
@@ -124,11 +128,11 @@ async function newestComments(options: RedditOptions): Promise<{ picked: Comment
           !official.has(comment.author.toLowerCase()) &&
           !isRemoved(comment.body) &&
           countWords(comment.body) >= MIN_COMMENT_WORDS &&
-          isRecent(toIso(comment.created_utc), options.since),
+          isRecent(toIso(comment.created_utc), since),
       ),
     );
     const oldest = batch.at(-1);
-    if (batch.length < PAGE || !oldest || !isRecent(toIso(oldest.created_utc), options.since)) break;
+    if (batch.length < PAGE || !oldest || !isRecent(toIso(oldest.created_utc), since)) break;
     before = `&before=${oldest.created_utc}`;
   }
   const picked = found.sort((a, b) => b.created_utc - a.created_utc).slice(0, maxComments);
