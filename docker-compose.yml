@@ -1,0 +1,36 @@
+name: butcher-hero-digest
+
+services:
+  digest:
+    build: .
+    # Open to this machine only; set BIND_ADDRESS=0.0.0.0 to publish the page.
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:${PORT:-8080}"
+    # Demo by default, no keys needed. DEMO=0 switches to live sources and a real AI provider.
+    environment:
+      - DEMO=${DEMO:-1}
+      - PORT=${PORT:-8080}
+      - TZ=${TZ:-Europe/Moscow}
+      - DIGEST_HOUR=${DIGEST_HOUR:-9}
+      - ALLOW_MANUAL_RUN=${ALLOW_MANUAL_RUN:-1}
+      # Passed through only when set in the shell or in .env.
+      - RUN_TOKEN
+      - AI_PROVIDER
+      - AI_CALL_LIMIT
+      - LOOKBACK_DAYS
+      - GEMINI_API_KEY
+      - GEMINI_MODEL
+      - OPENROUTER_API_KEY
+      - OPENROUTER_MODEL
+      - OPENAI_API_KEY
+      - OPENAI_MODEL
+    env_file:
+      - path: .env
+        required: false
+    # The database and the AI call counter survive redeploys.
+    volumes:
+      - digest-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  digest-data:
