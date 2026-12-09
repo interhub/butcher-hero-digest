@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="color-scheme" content="light dark" />
+      <title>Выпуск 2026-12-09 · Мясницкий вестник</title>
+      <style>
+        :root {
+  --paper: #f7f0e4;
+  --ink: #232627;
+  --soft: #40413e;
+  --muted: #5e5c56;
+  --rule: #867e73;
+  --hairline: #b3aca1;
+  --red: #d7263d;
+  --marker: #ffe14d;
+  --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', 'Times New Roman', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17130f;
+    --ink: #ede3cf;
+    --soft: #ede3cf;
+    --muted: #b3aca1;
+    --rule: #867e73;
+    --hairline: #5e5c56;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 8px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.0625rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul,
+ol {
+  margin: 0 0 12px;
+  padding-left: 1.25em;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+mark {
+  padding: 0.05em 0.2em;
+  background: var(--marker);
+  color: #232627;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Masthead */
+
+.masthead {
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  text-align: left;
+}
+
+.mascots {
+  flex: none;
+  width: 96px;
+  height: 96px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.9rem, 8.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.edition {
+  margin: 0 0 10px;
+  padding: 6px 0;
+  border-top: 5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo {
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--ink);
+}
+
+nav form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.token {
+  width: 12em;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 1rem/1.2 var(--serif);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 1rem/1.2 var(--serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Stories */
+
+main {
+  padding-top: 20px;
+}
+
+.card {
+  min-width: 0;
+  margin-bottom: 28px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
+}
+
+.card.lead {
+  border-top: 5px solid var(--ink);
+}
+
+.kicker {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.lead .headline {
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.byline {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.lead .summary {
+  font-size: 1.1875rem;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.added {
+  padding-left: 12px;
+  border-left: 3px solid var(--rule);
+}
+
+.sides h4,
+.originals h4 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.side {
+  margin-bottom: 12px;
+  padding: 10px 12px 2px;
+  border: 1px solid var(--rule);
+}
+
+.position {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.claims {
+  margin-bottom: 4px;
+}
+
+.claims h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 18px 0 10px;
+}
+
+.claims li {
+  margin-bottom: 10px;
+}
+
+.refs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  vertical-align: middle;
+}
+
+.ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.originals ol {
+  padding-left: 1.5em;
+}
+
+.original {
+  display: block;
+  min-height: 44px;
+  padding: 4px 0;
+}
+
+.original > span {
+  display: block;
+}
+
+.original .link-title {
+  text-decoration: underline;
+}
+
+a.original:has(.link-title) {
+  text-decoration: none;
+}
+
+/* Stamps */
+
+.stamp {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 4px double var(--red);
+  border-radius: 9px 4px 11px 3px / 3px 10px 4px 9px;
+  color: var(--red);
+  font: 900 1.1875rem/1.25 var(--serif);
+  letter-spacing: 0.08em;
+  transform: rotate(-3deg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 4'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 4'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sample {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px dashed var(--rule);
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+/* Service blocks */
+
+.box {
+  margin-bottom: 28px;
+  padding: 14px;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.verdict {
+  text-align: center;
+}
+
+.verdict h1,
+.verdict h2 {
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  font-weight: 900;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mascots,
+  .art {
+    padding: 6px;
+    border: 1px solid var(--rule);
+    background: #f7f0e4;
+    box-shadow: 0 0 0 3px #17130f, 0 0 0 4px var(--hairline);
+  }
+}
+
+.sources,
+.excluded {
+  margin-bottom: 24px;
+  padding-top: 10px;
+  border-top: 5px solid var(--ink);
+}
+
+.sources ul,
+.excluded ul,
+.queue ul,
+.archive {
+  padding: 0;
+  list-style: none;
+}
+
+.sources li,
+.excluded li,
+.queue li,
+.archive li {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.check .stamp {
+  margin: 6px 8px 6px 0;
+}
+
+.state {
+  font-weight: 700;
+}
+
+.check div > span:not(.stamp) {
+  display: block;
+}
+
+summary {
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.updated {
+  text-align: center;
+}
+
+footer {
+  padding-top: 12px;
+  border-top: 3px double var(--ink);
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 760px) {
+  body {
+    padding-inline: 24px;
+  }
+
+  .mascots {
+    width: 128px;
+    height: 128px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .columns > .card:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+      </style>
+    </head>
+    <body>
+      <header class="masthead">
+        <div class="brand">
+          <img class="mascots" src="../public/art/mascots.webp" alt="Утка-репортёр шепчет мопсу-редактору" width="480" height="480" />
+          <div>
+            <p class="title">Мясницкий вестник</p>
+            <p class="subtitle">Ежедневный дайджест Butcher Hero</p>
+          </div>
+        </div>
+        <p class="edition">№ 3 · среда, 9 декабря 2026 г.</p>
+        <p class="demo">Демо-режим: сохранённые данные и готовые выжимки, ключи не нужны.</p>
+        
+      </header>
+      <main>
+    <h1 class="visually-hidden">Выпуск за среда, 9 декабря 2026 г.</h1>
+    <section class="box trouble">
+    <img class="art" src="../public/art/failure.webp" alt="Утка держит оборванный провод, мопс ищет письма" width="960" height="640" />
+    <h2>Внимание: квота ИИ исчерпана</h2>
+    <p>Новые материалы ждут выжимки, прежние карточки на месте.</p>
+    
+    
+    <p class="note">Квота ИИ исчерпана на сегодня (разыграно для демо)</p>
+    <h3>Не проверены источники</h3>
+          <p><span class="stamp ">НЕ ПРОВЕРЕНО</span></p>
+          <ul>
+            <li><strong>YouTube (в демо проверка разыграна)</strong>: HTTP 429 от youtube.com (сбой разыгран для демо)</li>
+          </ul>
+  </section> 
+    <article class="card lead">
+    <p class="kicker">Обсуждение · Reddit · 9 декабря</p>
+    <h2 class="headline">Кристальные големы появляются слишком редко</h2>
+    <p class="byline">yanivsadi, East_Pangolin8931, CiusWarren</p>
+    
+    <p class="summary">Игрок не успевает получить мифическое оружие из события с големами и не хочет платить за их вызов. Ему отвечают, что бесплатно ускорить появление нельзя.</p>
+    
+    
+     <section class="claims claims-fact">
+      <h4><span class="stamp ">ФАКТ</span> <span class="note">подтверждено студией или двумя авторами</span></h4>
+      <ul>
+        <li>Бесплатного способа ускорить появление големов нет. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv0uxihws6a/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Any way to make crystal golem spawn faster?">2</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv20h7o4w4g/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Any way to make crystal golem spawn faster?">3</a></span></li>
+      </ul>
+    </section><section class="claims claims-author_says">
+      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">других подтверждений нет</span></h4>
+      <ul>
+        <li>За два часа события на обычных появлениях мифические предметы не получить. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv0uxihws6a/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Any way to make crystal golem spawn faster?">2</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h4>Оригиналы</h4>
+    <ol>
+      <li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any way to make crystal golem spawn faster?</span>
+              <span class="note">Reddit · yanivsadi · 9 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv0uxihws6a/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any way to make crystal golem spawn faster?</span>
+              <span class="note">Reddit · East_Pangolin8931 · 9 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv20h7o4w4g/" rel="noopener noreferrer" target="_blank"><span class="link-title">Any way to make crystal golem spawn faster?</span>
+              <span class="note">Reddit · CiusWarren · 9 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </article>
+    <div class="columns"><article class="card">
+    <p class="kicker">Обсуждение · Reddit · 9 декабря</p>
+    <h3 class="headline">Уровни сложности вместо ограничения монстров</h3>
+    <p class="byline">SlipPositive7512, Methos_02</p>
+    
+    <p class="summary">Игрок предлагает уровни сложности для пройденных островов, чтобы не упираться в ограничение появления монстров. Ему отвечают, что это вряд ли сделают.</p>
+    
+    
+    <section class="sides">
+    <h4>О чём спорят</h4>
+    <div class="side">
+        <p class="position">Нужны уровни сложности, как в Diablo</p>
+        <ul>
+          <li>Из-за ограничения появлений хочется играть, а делать нечего</li><li>Старые острова с более сильными монстрами дали бы причину фармить дальше</li><li>Слишком быстрый прогресс можно сдержать множителями наград</li>
+        </ul>
+        <p class="key-messages">Ключевые сообщения: <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Why not add difficulty levels instead of limiting monster respawns?">1</a></span></p>
+      </div><div class="side">
+        <p class="position">Этого не сделают</p>
+        <ul>
+          <li>Слишком много механик завязано на зачистку зон и таймеры появления</li><li>Это сделало бы менее привлекательной покупку характеристик</li>
+        </ul>
+        <p class="key-messages">Ключевые сообщения: <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/_/19tuyxwpfvk9t/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Why not add difficulty levels instead of limiting monster respawns?">2</a></span></p>
+      </div>
+  </section>  <section class="originals">
+    <h4>Оригиналы</h4>
+    <ol>
+      <li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/" rel="noopener noreferrer" target="_blank"><span class="link-title">Why not add difficulty levels instead of limiting monster respawns?</span>
+              <span class="note">Reddit · SlipPositive7512 · 9 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yge3pe/_/19tuyxwpfvk9t/" rel="noopener noreferrer" target="_blank"><span class="link-title">Why not add difficulty levels instead of limiting monster respawns?</span>
+              <span class="note">Reddit · Methos_02 · 9 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </article><article class="card">
+    <p class="kicker">Сообщение об ошибке · Сайт, Reddit · 9 декабря</p>
+    <h3 class="headline">Герой застревает возле сундука</h3>
+    <p class="byline">KosiAk47, EquivalentArt3565, Tribeck, Karmuk86, Waste_Recording_9972</p>
+    
+    <p class="summary">Игроки в App Store и на Reddit застревают возле сундуков. Выход есть: кнопка «unstuck» в настройках.</p>
+    <p class="what-new"><mark><strong>Что нового:</strong> Такой же случай появился на Reddit, а один игрок смог повторить застревание намеренно.</mark></p>
+    
+     <section class="claims claims-fact">
+      <h4><span class="stamp ">ФАКТ</span> <span class="note">подтверждено студией или двумя авторами</span></h4>
+      <ul>
+        <li>Кнопка «unstuck» в настройках освобождает героя. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19ttdj0m7v2n7/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: Bug">3</a><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tthkypen2g5/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: Bug">4</a></span></li>
+      </ul>
+    </section><section class="claims claims-bug">
+      <h4><span class="stamp ">БАГ</span> <span class="note">сообщают об ошибке</span></h4>
+      <ul>
+        <li>После открытия сундука героя перебрасывает за него без пути назад. <span class="refs"><a class="ref" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Нашел баг, открыл сундук и оказался заперт за ним">1</a></span></li><li>Герой застрял в углу рядом со вторым сундуком. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: Bug">2</a></span></li><li>Застревание в этом месте удаётся повторить намеренно. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tuo7xzvlyqp/" rel="noopener noreferrer" target="_blank" aria-label="Источник 5: Bug">5</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h4>Оригиналы</h4>
+    <ol>
+      <li>
+          <a class="original" href="https://apps.apple.com/ru/app/id6757722046?see-all=reviews&amp;reviewId=14875872506" rel="noopener noreferrer" target="_blank"><span class="link-title">Нашел баг, открыл сундук и оказался заперт за ним</span>
+              <span class="note">Сайт · KosiAk47 · 5 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/" rel="noopener noreferrer" target="_blank"><span class="link-title">Bug</span>
+              <span class="note">Reddit · EquivalentArt3565 · 8 декабря <mark>новое</mark></span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19ttdj0m7v2n7/" rel="noopener noreferrer" target="_blank"><span class="link-title">Bug</span>
+              <span class="note">Reddit · Tribeck · 8 декабря <mark>новое</mark></span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tthkypen2g5/" rel="noopener noreferrer" target="_blank"><span class="link-title">Bug</span>
+              <span class="note">Reddit · Karmuk86 · 8 декабря <mark>новое</mark></span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yfx56e/_/19tuo7xzvlyqp/" rel="noopener noreferrer" target="_blank"><span class="link-title">Bug</span>
+              <span class="note">Reddit · Waste_Recording_9972 · 9 декабря <mark>новое</mark></span></a>
+        </li>
+    </ol>
+  </section>
+  </article><article class="card">
+    <p class="kicker">Обсуждение · Reddit · 9 декабря</p>
+    <h3 class="headline">На что тратить самоцветы</h3>
+    <p class="byline">Interesting_Can1497, CicadaAffectionate56, Fickle-Champion-2530, Informal-Touch2119, Hookweave, Affectionate-Ad-7790</p>
+    
+    <p class="summary">Советы прежние: не покупать характеристики за самоцветы, а копить на мифический аксессуар. Ещё один игрок пишет, что тратил на всё подряд и пожалел.</p>
+    <p class="what-new"><mark><strong>Что нового:</strong> Новый довод в старой ветке: игрок тратил на всё подряд и считает, что оно того не стоило.</mark></p>
+    
+     <section class="claims claims-fact">
+      <h4><span class="stamp ">ФАКТ</span> <span class="note">подтверждено студией или двумя авторами</span></h4>
+      <ul>
+        <li>Мифический аксессуар можно купить за 3000 самоцветов во время ежедневного события. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/" rel="noopener noreferrer" target="_blank" aria-label="Источник 3: What to buy with gems?">3</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: What to buy with gems?">4</a></span></li>
+      </ul>
+    </section><section class="claims claims-opinion">
+      <h4><span class="stamp ">МНЕНИЕ</span> <span class="note">оценка автора</span></h4>
+      <ul>
+        <li>Покупать характеристики за самоцветы невыгодно. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/" rel="noopener noreferrer" target="_blank" aria-label="Источник 2: What to buy with gems?">2</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank" aria-label="Источник 5: What to buy with gems?">5</a></span></li><li>Сначала стоит взять Crystal Jar или Gem Ring. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank" aria-label="Источник 4: What to buy with gems?">4</a><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank" aria-label="Источник 5: What to buy with gems?">5</a></span></li><li>Тратить на всё подряд не стоит. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19tunlthoxwf5/" rel="noopener noreferrer" target="_blank" aria-label="Источник 6: What to buy with gems?">6</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h4>Оригиналы</h4>
+    <ol>
+      <li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+              <span class="note">Reddit · Interesting_Can1497 · 7 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trq8jby0sit/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+              <span class="note">Reddit · CicadaAffectionate56 · 7 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trqhoeugacg/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+              <span class="note">Reddit · Fickle-Champion-2530 · 7 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trr3chjnnmq/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+              <span class="note">Reddit · Informal-Touch2119 · 7 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19trvm9iief6p/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+              <span class="note">Reddit · Hookweave · 7 декабря</span></a>
+        </li><li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yf683c/_/19tunlthoxwf5/" rel="noopener noreferrer" target="_blank"><span class="link-title">What to buy with gems?</span>
+              <span class="note">Reddit · Affectionate-Ad-7790 · 9 декабря <mark>новое</mark></span></a>
+        </li>
+    </ol>
+  </section>
+  </article><article class="card">
+    <p class="kicker">Гайд · Reddit · 9 декабря</p>
+    <h3 class="headline">Как победить Grim Reaper: способ игрока</h3>
+    <p class="byline">yolztko11</p>
+    
+    <p class="summary">Автор берёт два топора и броню на регенерацию с Cogsmith Mask и Flare Wing, а босса уводит в VIP-зону, чтобы удары обычных монстров запускали лечение.</p>
+    
+    
+     <section class="claims claims-author_says">
+      <h4><span class="stamp ">СО СЛОВ АВТОРА</span> <span class="note">других подтверждений нет</span></h4>
+      <ul>
+        <li>Cogsmith Mask и Flare Wing лечат на долю здоровья при блоке и уклонении. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygebjo/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Finally beat the reaper!!! Strat in description">1</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h4>Оригиналы</h4>
+    <ol>
+      <li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygebjo/" rel="noopener noreferrer" target="_blank"><span class="link-title">Finally beat the reaper!!! Strat in description</span>
+              <span class="note">Reddit · yolztko11 · 9 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </article><article class="card">
+    <p class="kicker">Сообщение об ошибке · Reddit · 8 декабря</p>
+    <h3 class="headline">Деньги списаны, самоцветы не пришли</h3>
+    <p class="byline">PossibilityNo8619</p>
+    <p class="marks"><span class="stamp ">ТОЛЬКО ЗАГОЛОВОК</span></p>
+    <p class="summary">Пост состоит из одного заголовка: игрок пишет, что оплатил покупку, деньги списали, а самоцветы не пришли.</p>
+    
+    
+     <section class="claims claims-bug">
+      <h4><span class="stamp ">БАГ</span> <span class="note">сообщают об ошибке</span></h4>
+      <ul>
+        <li>Оплаченные самоцветы не начислены. <span class="refs"><a class="ref" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yg1tbk/" rel="noopener noreferrer" target="_blank" aria-label="Источник 1: Здравствуйте! Сделал покупку, деньги списали, а самоцветы не пришли A1V4887FPWNR">1</a></span></li>
+      </ul>
+    </section> <section class="originals">
+    <h4>Оригиналы</h4>
+    <ol>
+      <li>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yg1tbk/" rel="noopener noreferrer" target="_blank"><span class="link-title">Здравствуйте! Сделал покупку, деньги списали, а самоцветы не пришли A1V4887FPWNR</span>
+              <span class="note">Reddit · PossibilityNo8619 · 8 декабря</span></a>
+        </li>
+    </ol>
+  </section>
+  </article></div>
+    <section class="box queue">
+    <h2>Ждут выжимки: 7</h2>
+    <p>Материалы найдены, но ИИ их ещё не разобрал.</p>
+    <ul>
+      <li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv3xkld5m03/" rel="noopener noreferrer" target="_blank">Any way to make crystal golem spawn faster?</a>
+    <span class="note">Reddit · TrogdorV2 · 9 декабря</span> </li><li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygoaju/_/19tv7r7dboujm/" rel="noopener noreferrer" target="_blank">Any way to make crystal golem spawn faster?</a>
+    <span class="note">Reddit · SSAdvisor · 9 декабря</span> </li><li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/" rel="noopener noreferrer" target="_blank">Why is there not a &quot;no ad pack&quot;?  I would buy instantly.</a>
+    <span class="note">Reddit · EmploymentVirtual474 · 9 декабря</span> </li><li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygvnz1/" rel="noopener noreferrer" target="_blank">The progress with crystals feels really slow. Do you guys feel the same way? Every single one of my enchantments fails, even with uncommon crystals. I&#39;m persistent and I&#39;ll keep going, but it would be nice to have a little success for a change. 😅</a>
+    <span class="note">Reddit · Yellowstone_42 · 9 декабря</span> </li><li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvfj9rqbof6/" rel="noopener noreferrer" target="_blank">Why is there not a &quot;no ad pack&quot;?  I would buy instantly.</a>
+    <span class="note">Reddit · Th3AnT0in3 · 9 декабря</span> </li><li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygutgs/_/19tvhtuknqicj/" rel="noopener noreferrer" target="_blank">Why is there not a &quot;no ad pack&quot;?  I would buy instantly.</a>
+    <span class="note">Reddit · bhiga · 9 декабря</span> </li><li><a class="original" href="https://www.reddit.com/r/ButcherHero_HooknChew/comments/1ygvnz1/_/19tvj192az9r7/" rel="noopener noreferrer" target="_blank">The progress with crystals feels really slow. Do you guys feel the same way? Every single one of my enchantments fails, even with uncommon crystals. I&#39;m persistent and I&#39;ll keep going, but it would be nice to have a little success for a change. 😅</a>
+    <span class="note">Reddit · Expert_Share_7802 · 9 декабря</span> </li>
+    </ul>
+  </section> <section class="sources">
+    <h2>Проверка источников</h2>
+    <ul>
+      <li class="check check-ok">
+          <strong>Reddit (в демо проверка разыграна)</strong>
+          <div><span class="state">сохранённые данные</span> <span class="note">получено материалов: 41</span></div>
+          <span class="note">9 декабря в 23:00</span>
+        </li><li class="check check-ok">
+          <strong>Сайты и отзывы (в демо проверка разыграна)</strong>
+          <div><span class="state">сохранённые данные</span> <span class="note">получено материалов: 13</span></div>
+          <span class="note">9 декабря в 23:00</span>
+        </li><li class="check check-saved_only">
+          <strong>X (только сохранённые посты)</strong>
+          <div><span class="state">сохранённые данные</span> <span class="note">получено материалов: 1</span></div>
+          <span class="note">9 декабря в 23:00</span>
+        </li><li class="check check-failed">
+          <strong>YouTube (в демо проверка разыграна)</strong>
+          <div><span class="stamp ">НЕ ПРОВЕРЕНО</span> <span>HTTP 429 от youtube.com (сбой разыгран для демо)</span></div>
+          <span class="note">9 декабря в 23:00</span>
+        </li>
+    </ul>
+  </section> <details class="excluded">
+    <summary>Отсеяно: 4</summary>
+    <ul>
+      <li>
+          <p><strong>Канал студии</strong>: аккаунт студии: multicast-games</p>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1ygw367/" rel="noopener noreferrer" target="_blank">Dress code: royal. Butcher brought his usual shorts. Would you let him in?</a>
+    <span class="note">Reddit · multicast-games · 9 декабря</span> 
+        </li><li>
+          <p><strong>Канал студии</strong>: адрес сайта или канала студии</p>
+          <a class="original" href="https://t.me/butcherheroofficial/53" rel="noopener noreferrer" target="_blank">Dress code: royal</a>
+    <span class="note">Сайт · Butcher Hero (Telegram) · 9 декабря</span> 
+        </li><li>
+          <p><strong>Канал студии</strong>: адрес сайта или канала студии</p>
+          <a class="original" href="https://t.me/butcherheroofficial/52" rel="noopener noreferrer" target="_blank">Everyone’s waiting for the midnight launch</a>
+    <span class="note">Сайт · Butcher Hero (Telegram) · 8 декабря</span> 
+        </li><li>
+          <p><strong>Канал студии</strong>: аккаунт студии: multicast-games</p>
+          <a class="original" href="https://www.reddit.com/r/ButcherHeroOfficial/comments/1yg75vb/" rel="noopener noreferrer" target="_blank">Everyone’s waiting for the midnight launch. But where’s Butcher? Spot him and tell us where.</a>
+    <span class="note">Reddit · multicast-games · 8 декабря</span> 
+        </li>
+    </ul>
+  </details>
+    <p class="note updated">Выпуск обновлён 9 декабря в 23:00</p>
+  </main>
+      <footer>Редактор: мопс. Репортёр: утка. Выжимки делает ИИ, проверяйте по ссылкам на оригиналы.</footer>
+    </body>
+  </html>
