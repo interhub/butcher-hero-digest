@@ -78,11 +78,17 @@ test('a card shows stamps, sides, news and the filtered studio post', async () =
 
   const page = latestPage(db);
 
-  for (const text of ['МНЕНИЕ', 'БАГ', 'УСЛОВНЫЙ ПРИМЕР', 'О чём спорят', 'Что нового:', 'Отсеяно: 1', 'Канал студии']) {
+  for (const text of ['МНЕНИЕ', 'БАГ', 'УСЛОВНЫЙ ПРИМЕР', 'О чём спорят', 'Отсеяно: 1', 'Канал студии']) {
     assert.ok(page.includes(text), text);
   }
   assert.ok(page.includes('проверено вживую'));
   assert.ok(!page.includes('Новых публикаций нет'));
+  assert.ok(!page.includes('Что нового:'));
+
+  const followUp = { ...hostile, url: 'https://www.youtube.com/watch?v=hostile0002' };
+  const ai = createStubAiProvider([{ ...hostileSummary, urls: [followUp.url] }]);
+  await digest(db, [source([followUp])], DAY_TWO, ai);
+  assert.ok(latestPage(db).includes('Что нового:'));
 });
 
 test('exhausted quota is visible and queued materials stay as links', async () => {

@@ -288,9 +288,9 @@ main {
 
 .claims h4 {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   margin: 18px 0 10px;
 }
 

@@ -16,8 +16,8 @@ export interface AiRequest {
   items: AiMaterial[];
   /** Studio posts: may confirm a claim, are never summarized. */
   official: AiMaterial[];
-  /** `source_titles`: original headlines, so that new replies of a thread find their topic. */
-  topics: { topic_id: number; title_ru: string; summary_ru: string; source_titles: string[] }[];
+  /** Known topics as they are now. `source_titles`: original headlines, so that new replies of a thread find their topic. */
+  topics: { topic_id: number; title_ru: string; summary_ru: string; side_positions: string[]; source_titles: string[] }[];
 }
 
 export interface AiTopic {

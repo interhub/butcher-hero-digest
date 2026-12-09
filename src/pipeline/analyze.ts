@@ -26,12 +26,28 @@ function buildRequest(db: Database, batch: Item[]): AiRequest {
   return {
     items: batch.map((item, i) => toMaterial(item, i + 1)),
     official: official.map((item, i) => toMaterial(item, batch.length + i + 1)),
-    topics: listRecentTopics(db, TOPICS_IN_REQUEST).map(({ topic_id, title_ru, summary_ru, links }) => ({
+    topics: listRecentTopics(db, TOPICS_IN_REQUEST).map(({ topic_id, title_ru, summary_ru, sides, links }) => ({
       topic_id,
       title_ru,
       summary_ru,
+      side_positions: sides.map((side) => side.position),
       source_titles: [...new Set(links.map((link) => link.title))].slice(0, TITLES_PER_TOPIC),
     })),
+  };
+}
+
+/** An empty summary of a known topic means "unchanged": the current one is put back before validation. */
+function keepKnownSummaries(db: Database, raw: unknown): unknown {
+  const topics = (raw as { topics?: unknown } | null)?.topics;
+  if (!Array.isArray(topics)) return raw;
+  return {
+    topics: topics.map((entry: unknown) => {
+      const topic = entry as { topic_id?: unknown; summary_ru?: unknown } | null;
+      const summary = topic?.summary_ru ?? '';
+      if (typeof topic?.topic_id !== 'number' || typeof summary !== 'string' || summary.trim()) return entry;
+      const known = getTopic(db, topic.topic_id);
+      return known ? { ...topic, summary_ru: known.card.summary_ru } : entry;
+    }),
   };
 }
 
@@ -86,7 +102,7 @@ export async function analyzeQueue(db: Database, ai: AiProvider, date: string): 
     const request = buildRequest(db, batch);
     let topics: AiTopic[];
     try {
-      topics = parseAiResponse(await ai.analyze(request)).topics;
+      topics = parseAiResponse(keepKnownSummaries(db, await ai.analyze(request))).topics;
     } catch (error) {
       return { status: failureStatus(error), note: error instanceof Error ? error.message : String(error) };
     }

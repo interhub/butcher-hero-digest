@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createStubAiProvider, type FixtureSummary } from '../src/ai/stub.ts';
+import type { AiProvider, AiRequest } from '../src/ai/types.ts';
 import { getIssue, listIssueDates } from '../src/db/issues.ts';
 import type { RawItem } from '../src/domain/types.ts';
 import { createFixtureAdapter } from '../src/sources/fixture.ts';
@@ -86,6 +87,60 @@ test('new message in an old thread updates the same card without touching the ea
   assert.equal(second.cards[0]?.is_update, true);
   assert.equal(second.cards[0]?.what_is_new, 'Предложили сменить сборку.');
   assert.equal(getIssue(db, first.date)?.cards[0]?.links.length, 1);
+});
+
+/** More materials than one request takes. */
+const twoBatches: RawItem[] = Array.from({ length: 13 }, (_, i) => ({
+  ...independentReview,
+  url: `https://www.youtube.com/watch?v=tower0000${String(i).padStart(2, '0')}`,
+  title: `Butcher Hero tower, part ${i + 1}`,
+}));
+
+/** Puts every material of a request into one topic and answers with the next of the summaries. */
+function oneTopicAi(summaries: string[]): { ai: AiProvider; requests: AiRequest[] } {
+  const requests: AiRequest[] = [];
+  const ai: AiProvider = {
+    name: 'one-topic',
+    analyze: async (request) => {
+      requests.push(request);
+      const topic = {
+        topic_id: request.topics[0]?.topic_id ?? null,
+        title_ru: 'Башня',
+        summary_ru: summaries[requests.length - 1],
+        kind: 'review',
+        item_refs: request.items.map((item) => item.ref),
+        sides: [{ position: 'Башню надо ослабить', arguments: [], refs: [1] }],
+        what_is_new: `Добавка ${requests.length}`,
+      };
+      return { topics: [topic] };
+    },
+  };
+  return { ai, requests };
+}
+
+test('the second batch gets the current summary, and an empty answer keeps it', async () => {
+  const { ai, requests } = oneTopicAi(['Башня сложная.', '']);
+
+  const issue = await digest(memoryDb(), [source(twoBatches)], DAY_ONE, ai);
+
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1]?.topics[0]?.summary_ru, 'Башня сложная.');
+  assert.deepEqual(requests[1]?.topics[0]?.side_positions, ['Башню надо ослабить']);
+  assert.equal(issue.aiStatus, 'ok');
+  assert.equal(issue.cards[0]?.summary_ru, 'Башня сложная.');
+  assert.equal(issue.cards[0]?.links.length, 13);
+});
+
+test('"what is new" is kept only for a card from an earlier date', async () => {
+  const { ai } = oneTopicAi(['Башня сложная.', 'Башня сложная, спорят о сборках.', 'Башню обсуждают дальше.']);
+  const later: RawItem = { ...independentReview, publishedAt: '2026-12-10T08:00:00Z' };
+  const db = memoryDb();
+
+  const first = await digest(db, [source(twoBatches)], DAY_ONE, ai);
+  const second = await digest(db, [source([later])], DAY_TWO, ai);
+
+  assert.equal(first.cards[0]?.what_is_new, null);
+  assert.equal(second.cards[0]?.what_is_new, 'Добавка 3');
 });
 
 test('card with only a title is flagged', async () => {

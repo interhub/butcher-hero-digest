@@ -44,6 +44,8 @@ export function buildCard({ topicId, previous, createdOn, date, topic, items, ur
     .filter((claim) => claim.refs.length > 0);
   const sides = topic.sides.map((side) => ({ ...side, refs: resolveRefs(side.refs, urlByRef) }));
   const updatedToday = previous?.links.some((link) => link.added_on === date) ?? false;
+  const whatIsNew = topic.what_is_new ?? (updatedToday ? (previous?.what_is_new ?? null) : null);
+  const isUpdate = createdOn < date;
 
   return {
     topic_id: topicId,
@@ -56,9 +58,9 @@ export function buildCard({ topicId, previous, createdOn, date, topic, items, ur
     links,
     claims: mergeClaims(previous?.claims ?? [], claims, allFacts),
     sides: mergeSides(previous?.sides ?? [], sides),
-    what_is_new: topic.what_is_new ?? (updatedToday ? (previous?.what_is_new ?? null) : null),
+    what_is_new: isUpdate ? whatIsNew : null,
     author_added: topic.author_added ?? previous?.author_added ?? null,
-    is_update: createdOn < date,
+    is_update: isUpdate,
     title_only: (previous?.title_only ?? true) && items.every((item) => !item.text.trim()),
     synthetic: (previous?.synthetic ?? false) || items.some((item) => item.synthetic === true),
   };
