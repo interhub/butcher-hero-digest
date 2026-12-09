@@ -95,7 +95,7 @@ export interface SourceCheck {
   error: string | null;
 }
 
-export type AiStatus = 'ok' | 'not_needed' | 'quota_exhausted' | 'failed';
+export type AiStatus = 'ok' | 'not_needed' | 'not_configured' | 'quota_exhausted' | 'failed';
 
 /** `incomplete`: nothing new was seen, but not every live source could be checked. */
 export type Verdict = 'has_publications' | 'no_new_publications' | 'incomplete';

@@ -13,15 +13,18 @@ const failedChecks = (issue: Issue): SourceCheck[] => issue.checks.filter((check
 export function trouble(issue: Issue, assets: string): SafeHtml | null {
   const failed = failedChecks(issue);
   const quota = issue.aiStatus === 'quota_exhausted';
+  const unset = issue.aiStatus === 'not_configured';
   const broken = issue.aiStatus === 'failed';
-  if (!failed.length && !quota && !broken) return null;
+  if (!failed.length && !quota && !unset && !broken) return null;
+  const heading = quota ? 'Внимание: квота ИИ исчерпана' : unset ? 'ИИ не настроен' : 'Не всё получилось';
 
   return html`<section class="box trouble">
     ${picture(assets, 'failure', 'Утка держит оборванный провод, мопс ищет письма')}
-    <h2>${quota ? 'Внимание: квота ИИ исчерпана' : 'Не всё получилось'}</h2>
+    <h2>${heading}</h2>
     ${quota ? html`<p>Новые материалы ждут выжимки, прежние карточки на месте.</p>` : null}
+    ${unset ? html`<p>Выжимок нет, найденные материалы ждут в очереди ссылками.</p>` : null}
     ${broken ? html`<p><strong>Выжимки не сделаны.</strong> Их доделает следующий запуск.</p>` : null}
-    ${(quota || broken) && issue.aiNote ? html`<p class="note">${shorten(issue.aiNote)}</p>` : null}
+    ${(quota || unset || broken) && issue.aiNote ? html`<p class="note">${shorten(issue.aiNote)}</p>` : null}
     ${failed.length
       ? html`<h3>Не проверены источники</h3>
           <p>${stamp('НЕ ПРОВЕРЕНО')}</p>
@@ -34,18 +37,22 @@ export function trouble(issue: Issue, assets: string): SafeHtml | null {
   </section>`;
 }
 
-export function verdict(issue: Issue, assets: string): SafeHtml | null {
+export function verdict(issue: Issue, assets: string, demo: boolean): SafeHtml | null {
   if (issue.verdict === 'no_new_publications') {
     return html`<section class="box verdict">
       ${picture(assets, 'empty', 'Мопс дремлет над пустой газетой, утка вытряхивает пустую сумку')}
       <h2>Новых публикаций нет</h2>
-      <p>Все живые источники проверены, очередь пуста.</p>
+      <p>
+        ${demo
+          ? 'Проверка разыграна на сохранённых данных: все источники ответили, очередь пуста.'
+          : 'Все живые источники проверены, очередь пуста.'}
+      </p>
     </section>`;
   }
   if (issue.verdict === 'incomplete') {
     return html`<section class="box verdict">
       <h2>Проверка неполная</h2>
-      <p>Новых материалов не видно, но не все живые источники удалось проверить. Это не окончательный ответ.</p>
+      <p>Новых материалов не видно, но не все источники удалось проверить. Это не окончательный ответ.</p>
     </section>`;
   }
   return null;
@@ -68,15 +75,15 @@ export function queue(items: Item[]): SafeHtml | null {
   </section>`;
 }
 
-function checkState(check: SourceCheck): SafeHtml {
+function checkState(check: SourceCheck, demo: boolean): SafeHtml {
   if (check.status === 'failed') {
     return html`${stamp('НЕ ПРОВЕРЕНО')} <span>${shorten(check.error ?? 'причина неизвестна')}</span>`;
   }
-  const state = check.status === 'ok' ? 'проверено вживую' : 'только сохранённые данные';
+  const state = demo ? 'сохранённые данные' : check.status === 'ok' ? 'проверено вживую' : 'только сохранённые данные';
   return html`<span class="state">${state}</span> <span class="note">получено материалов: ${check.found}</span>`;
 }
 
-export function sources(checks: SourceCheck[]): SafeHtml | null {
+export function sources(checks: SourceCheck[], demo: boolean): SafeHtml | null {
   if (!checks.length) return null;
   return html`<section class="sources">
     <h2>Проверка источников</h2>
@@ -84,7 +91,7 @@ export function sources(checks: SourceCheck[]): SafeHtml | null {
       ${checks.map(
         (check) => html`<li class="check check-${check.status}">
           <strong>${check.title}</strong>
-          <div>${checkState(check)}</div>
+          <div>${checkState(check, demo)}</div>
           <span class="note">${dateTime(check.checkedAt)}</span>
         </li>`,
       )}

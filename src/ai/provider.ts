@@ -9,7 +9,7 @@ import {
   DEFAULT_OPENAI_MODEL,
   DEFAULT_OPENROUTER_MODEL,
 } from './openaiCompatible.ts';
-import type { AiProvider } from './types.ts';
+import { AiNotConfiguredError, type AiProvider } from './types.ts';
 
 /** In the order of preference when AI_PROVIDER is not set. */
 const PROVIDERS = {
@@ -42,7 +42,7 @@ function unavailable(reason: string): AiProvider {
   return {
     name: 'none',
     analyze: async () => {
-      throw new Error(reason);
+      throw new AiNotConfiguredError(reason);
     },
   };
 }

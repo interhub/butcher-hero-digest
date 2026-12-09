@@ -43,6 +43,10 @@ export interface AiProvider {
   analyze(request: AiRequest): Promise<unknown>;
 }
 
+export class AiNotConfiguredError extends Error {
+  override name = 'AiNotConfiguredError';
+}
+
 export class QuotaExceededError extends Error {
   override name = 'QuotaExceededError';
 }

@@ -1,4 +1,4 @@
-import { QuotaExceededError, type AiMaterial, type AiProvider, type AiRequest, type AiTopic } from '../ai/types.ts';
+import { AiNotConfiguredError, QuotaExceededError, type AiMaterial, type AiProvider, type AiRequest, type AiTopic } from '../ai/types.ts';
 import { parseAiResponse } from '../ai/validate.ts';
 import { transaction, type Database } from '../db/database.ts';
 import { assignTopic, listExcludedByReason, listQueued } from '../db/items.ts';
@@ -33,6 +33,11 @@ function buildRequest(db: Database, batch: Item[]): AiRequest {
       source_titles: [...new Set(links.map((link) => link.title))].slice(0, TITLES_PER_TOPIC),
     })),
   };
+}
+
+function failureStatus(error: unknown): AiStatus {
+  if (error instanceof QuotaExceededError) return 'quota_exhausted';
+  return error instanceof AiNotConfiguredError ? 'not_configured' : 'failed';
 }
 
 /** Attaches the batch to existing or new cards and stores them in the issue of the date. */
@@ -83,8 +88,7 @@ export async function analyzeQueue(db: Database, ai: AiProvider, date: string): 
     try {
       topics = parseAiResponse(await ai.analyze(request)).topics;
     } catch (error) {
-      const status = error instanceof QuotaExceededError ? 'quota_exhausted' : 'failed';
-      return { status, note: error instanceof Error ? error.message : String(error) };
+      return { status: failureStatus(error), note: error instanceof Error ? error.message : String(error) };
     }
     applyTopics(db, date, batch, request, topics);
   }

@@ -75,10 +75,10 @@ export function issuePage(context: PageContext, issue: Issue, number: number): s
   const [lead, ...rest] = issue.cards;
   const body = html`
     <h1 class="visually-hidden">Выпуск за ${issueDateName(issue.date)}</h1>
-    ${trouble(issue, context.assets)} ${verdict(issue, context.assets)}
+    ${trouble(issue, context.assets)} ${verdict(issue, context.assets, context.demo)}
     ${lead ? card(lead, issue.date, true) : null}
     ${rest.length ? html`<div class="columns">${rest.map((entry) => card(entry, issue.date))}</div>` : null}
-    ${queue(issue.queued)} ${sources(issue.checks)} ${excluded(issue.excluded)}
+    ${queue(issue.queued)} ${sources(issue.checks, context.demo)} ${excluded(issue.excluded)}
     <p class="note updated">Выпуск обновлён ${dateTime(issue.updatedAt)}</p>
   `;
   return document(context, `Выпуск ${issue.date}`, `№ ${number} · ${issueDateName(issue.date)}`, body);

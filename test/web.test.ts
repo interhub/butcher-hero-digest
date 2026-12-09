@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { test, type TestContext } from 'node:test';
 import { createStubAiProvider, type FixtureSummary } from '../src/ai/stub.ts';
+import { createAiProvider } from '../src/ai/provider.ts';
 import { QuotaExceededError, type AiProvider } from '../src/ai/types.ts';
 import type { Database } from '../src/db/database.ts';
-import { getLatestIssue, listIssueDates } from '../src/db/issues.ts';
+import { getIssue, getLatestIssue, listIssueDates } from '../src/db/issues.ts';
 import { seedDemo } from '../src/demo.ts';
 import type { RawItem } from '../src/domain/types.ts';
 import { createApp, type AppOptions } from '../src/web/app.ts';
@@ -52,10 +53,10 @@ const noQuota: AiProvider = {
   },
 };
 
-function latestPage(db: Database): string {
+function latestPage(db: Database, view: PageContext = context): string {
   const issue = getLatestIssue(db);
   assert.ok(issue);
-  return issuePage(context, issue, listIssueDates(db).length);
+  return issuePage(view, issue, listIssueDates(db).length);
 }
 
 test('external text is escaped and only web links become anchors', async () => {
@@ -112,14 +113,32 @@ test('"no new publications" appears only when every live source was checked', as
   assert.ok(partial.includes('HTTP 403'));
 });
 
-test('demo seeding fills an empty database through the pipeline', async () => {
+test('the demo never claims a live check and shows the played outage and quota', async () => {
   const db = memoryDb();
   await seedDemo(db, config);
+  const view = { ...context, demo: true };
 
-  const issue = getLatestIssue(db);
+  const pages = listIssueDates(db).map((date, i, dates) => issuePage(view, getIssue(db, date)!, dates.length - i));
 
-  assert.ok(issue && issue.cards.length > 0);
-  assert.ok(latestPage(db).includes('только сохранённые данные'));
+  for (const page of pages) {
+    assert.ok(page.includes('сохранённые данные'));
+    assert.ok(!page.includes('проверено вживую') && !page.includes('живые источники'));
+  }
+  const latest = latestPage(db, view);
+  assert.ok(latest.includes('квота ИИ исчерпана'));
+  assert.ok(latest.includes('НЕ ПРОВЕРЕНО'));
+  assert.ok(latest.includes('разыгран'));
+});
+
+test('without an AI key the page says that AI is not configured', async () => {
+  const db = memoryDb();
+  await digest(db, [source([independentReview])], undefined, createAiProvider({ db, env: {} }));
+
+  const page = latestPage(db);
+
+  assert.ok(page.includes('<h2>ИИ не настроен</h2>'));
+  assert.ok(!page.includes('ИИ не ответил'));
+  assert.ok(page.includes('Ждут выжимки: 1'));
 });
 
 async function serve(t: TestContext, options: Partial<AppOptions> = {}): Promise<string> {

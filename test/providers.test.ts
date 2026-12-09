@@ -90,7 +90,7 @@ test('without a key materials wait in the queue and the issue says AI is not con
   const db = memoryDb();
   const issue = await digest(db, [source([independentReview])], undefined, createAiProvider({ db, env: {} }));
   assert.equal(issue.queued.length, 1);
-  assert.equal(issue.aiStatus, 'failed');
+  assert.equal(issue.aiStatus, 'not_configured');
   assert.match(issue.aiNote ?? '', /ИИ не настроен/);
 });
 
