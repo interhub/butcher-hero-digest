@@ -1,0 +1,15 @@
+[
+  {
+    "title_ru": "Почему игроки спорят о сложности Башни",
+    "summary_ru": "Игрок пишет, что сложность в Башне резко растёт и прокачка перестаёт помогать.",
+    "kind": "discussion",
+    "urls": ["https://www.reddit.com/r/ButcherHero_HooknChew/comments/demo001/tower_difficulty/"],
+    "claims": [
+      {
+        "label": "opinion",
+        "text": "Сложность Башни растёт слишком резко.",
+        "urls": ["https://www.reddit.com/r/ButcherHero_HooknChew/comments/demo001/tower_difficulty/"]
+      }
+    ]
+  }
+]
