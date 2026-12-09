@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict';
+import type { AddressInfo } from 'node:net';
+import { test, type TestContext } from 'node:test';
+import { createStubAiProvider, type FixtureSummary } from '../src/ai/stub.ts';
+import { QuotaExceededError, type AiProvider } from '../src/ai/types.ts';
+import type { Database } from '../src/db/database.ts';
+import { getLatestIssue, listIssueDates } from '../src/db/issues.ts';
+import { seedDemo } from '../src/demo.ts';
+import type { RawItem } from '../src/domain/types.ts';
+import { createApp, type AppOptions } from '../src/web/app.ts';
+import { externalLink } from '../src/web/html.ts';
+import { issuePage, type PageContext } from '../src/web/page.ts';
+import { createRunGate, type RunGate } from '../src/web/runGate.ts';
+import {
+  brokenSource,
+  config,
+  DAY_TWO,
+  digest,
+  independentReview,
+  memoryDb,
+  officialPost,
+  source,
+} from './helpers.ts';
+
+const context: PageContext = { assets: '/art', navigation: true, canRun: true, needsToken: false, demo: false };
+
+const hostile: RawItem = {
+  ...independentReview,
+  url: 'https://www.youtube.com/watch?v=hostile0001',
+  title: 'Butcher Hero review <script>alert("title")</script>',
+  author: '"><img src=x onerror=alert(1)>',
+  synthetic: true,
+};
+
+const hostileSummary: FixtureSummary = {
+  title_ru: 'Спор о Башне <b>жирный</b>',
+  summary_ru: 'Выжимка с <script>alert("summary")</script>',
+  kind: 'discussion',
+  urls: [hostile.url],
+  claims: [
+    { label: 'opinion', text: 'Башня слишком сложная.', urls: [hostile.url] },
+    { label: 'bug', text: 'Сундук не открывается.', urls: [hostile.url] },
+  ],
+  sides: [{ position: 'Слишком сложно', arguments: ['Враги растут быстрее сборки'], urls: [hostile.url] }],
+  what_is_new: 'Появился ответ с цифрами.',
+};
+
+const noQuota: AiProvider = {
+  name: 'empty-quota',
+  analyze: async () => {
+    throw new QuotaExceededError('HTTP 429');
+  },
+};
+
+function latestPage(db: Database): string {
+  const issue = getLatestIssue(db);
+  assert.ok(issue);
+  return issuePage(context, issue, listIssueDates(db).length);
+}
+
+test('external text is escaped and only web links become anchors', async () => {
+  const db = memoryDb();
+  await digest(db, [source([officialPost, hostile])], undefined, createStubAiProvider([hostileSummary]));
+
+  const page = latestPage(db);
+
+  assert.doesNotMatch(page, /<script>|<img src=x|<b>жирный/);
+  assert.match(page, /&lt;script&gt;alert\(&quot;summary&quot;\)/);
+  assert.match(page, /&quot;&gt;&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.doesNotMatch(externalLink('javascript:alert(1)', 'x').value, /href|<a/);
+  assert.match(externalLink('https://example.com/a?b=1&c="', 'x').value, /href="https:\/\/example\.com\/a\?b=1&amp;c=%22"/);
+});
+
+test('a card shows stamps, sides, news and the filtered studio post', async () => {
+  const db = memoryDb();
+  await digest(db, [source([officialPost, hostile])], undefined, createStubAiProvider([hostileSummary]));
+
+  const page = latestPage(db);
+
+  for (const text of ['МНЕНИЕ', 'БАГ', 'УСЛОВНЫЙ ПРИМЕР', 'О чём спорят', 'Что нового:', 'Отсеяно: 1', 'Канал студии']) {
+    assert.ok(page.includes(text), text);
+  }
+  assert.ok(page.includes('проверено вживую'));
+  assert.ok(!page.includes('Новых публикаций нет'));
+});
+
+test('exhausted quota is visible and queued materials stay as links', async () => {
+  const db = memoryDb();
+  await digest(db, [source([independentReview])], undefined, noQuota);
+
+  const page = latestPage(db);
+
+  assert.ok(page.includes('квота ИИ исчерпана'));
+  assert.ok(page.includes('Ждут выжимки: 1'));
+  assert.ok(page.includes(`href="${independentReview.url}"`));
+  assert.ok(page.includes('/art/failure.webp'));
+});
+
+test('"no new publications" appears only when every live source was checked', async () => {
+  const db = memoryDb();
+  await digest(db, [source([independentReview])]);
+  await digest(db, [source([independentReview])], DAY_TWO);
+
+  const quiet = latestPage(db);
+  assert.ok(quiet.includes('Новых публикаций нет'));
+  assert.ok(quiet.includes('/art/empty.webp'));
+
+  await digest(db, [source([independentReview]), brokenSource('reddit')], DAY_TWO);
+  const partial = latestPage(db);
+  assert.ok(!partial.includes('Новых публикаций нет'));
+  assert.ok(partial.includes('НЕ ПРОВЕРЕНО'));
+  assert.ok(partial.includes('HTTP 403'));
+});
+
+test('demo seeding fills an empty database through the pipeline', async () => {
+  const db = memoryDb();
+  await seedDemo(db, config);
+
+  const issue = getLatestIssue(db);
+
+  assert.ok(issue && issue.cards.length > 0);
+  assert.ok(latestPage(db).includes('только сохранённые данные'));
+});
+
+async function serve(t: TestContext, options: Partial<AppOptions> = {}): Promise<string> {
+  const db = options.db ?? memoryDb();
+  const gate: RunGate = options.gate ?? createRunGate(async () => {});
+  const server = createApp({ db, gate, allowManualRun: true, runToken: null, demo: true, ...options });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+}
+
+const post = (url: string, body?: Record<string, string>, headers?: Record<string, string>): Promise<Response> =>
+  fetch(`${url}/run`, { method: 'POST', redirect: 'manual', headers, body: body && new URLSearchParams(body) });
+
+test('routes answer with the expected statuses', async (t) => {
+  const db = memoryDb();
+  await digest(db, [source([independentReview])]);
+  const url = await serve(t, { db });
+  const status = async (path: string): Promise<number> => (await fetch(`${url}${path}`)).status;
+
+  assert.equal(await status('/'), 200);
+  assert.equal(await status('/issue/2026-12-09'), 200);
+  assert.equal(await status('/archive'), 200);
+  assert.equal(await status('/health'), 200);
+  assert.equal(await status('/art/mascots.webp'), 200);
+  assert.equal(await status('/art/..%2Fstyle.css'), 404);
+  assert.equal(await status('/issue/2001-01-01'), 404);
+  assert.equal(await status('/run'), 405);
+});
+
+test('a second manual run is rejected while the first one is working', async (t) => {
+  let finish = (): void => {};
+  let runs = 0;
+  const gate = createRunGate(() => {
+    runs += 1;
+    return new Promise<void>((resolve) => (finish = resolve));
+  });
+  const url = await serve(t, { gate });
+
+  const first = post(url);
+  while (runs === 0) await new Promise((resolve) => setTimeout(resolve, 5));
+  assert.equal((await post(url)).status, 409);
+  finish();
+
+  assert.equal((await first).status, 303);
+  assert.equal(runs, 1);
+});
+
+test('strangers cannot start a run', async (t) => {
+  let runs = 0;
+  const gate = createRunGate(async () => {
+    runs += 1;
+  });
+
+  const closed = await serve(t, { gate, allowManualRun: false });
+  assert.equal((await post(closed)).status, 403);
+  assert.ok(!(await (await fetch(`${closed}/`)).text()).includes('Проверить сейчас'));
+
+  const guarded = await serve(t, { gate, runToken: 'test-run-token' });
+  assert.ok((await (await fetch(`${guarded}/`)).text()).includes('type="password"'));
+  assert.equal((await post(guarded)).status, 403);
+  assert.equal((await post(guarded, { token: 'wrong' })).status, 403);
+  assert.equal((await post(guarded, { token: 'test-run-token' }, { 'sec-fetch-site': 'cross-site' })).status, 403);
+  assert.equal(runs, 0);
+
+  assert.equal((await post(guarded, { token: 'test-run-token' })).status, 303);
+  assert.equal(runs, 1);
+});
