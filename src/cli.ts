@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { createStubAiProvider, loadFixtureSummaries } from './ai/stub.ts';
 import { loadConfig } from './config.ts';
 import { openDatabase } from './db/database.ts';
+import { collectOnce } from './live.ts';
 import { runDigest } from './pipeline/run.ts';
 import { createFixtureAdapter, FIXTURES_DIR } from './sources/fixture.ts';
 
@@ -21,9 +22,11 @@ async function demo(): Promise<void> {
 }
 
 const command = process.argv[2];
-if (command === 'demo') {
+if (command === 'collect') {
+  await collectOnce();
+} else if (command === 'demo') {
   await demo();
 } else {
-  console.error(`Command "${command ?? ''}" is not available yet. Available: demo`);
+  console.error(`Command "${command ?? ''}" is not available yet. Available: collect, demo`);
   process.exitCode = 1;
 }
