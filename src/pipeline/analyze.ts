@@ -6,9 +6,10 @@ import { getTopic, listRecentTopics, reserveTopicId, saveCard } from '../db/topi
 import type { AiStatus, Item } from '../domain/types.ts';
 import { buildCard } from './cards.ts';
 
-const BATCH_SIZE = 20;
+const BATCH_SIZE = 12;
 const OFFICIAL_IN_REQUEST = 10;
 const TOPICS_IN_REQUEST = 40;
+const TITLES_PER_TOPIC = 3;
 
 export interface AnalysisResult {
   status: AiStatus;
@@ -25,10 +26,11 @@ function buildRequest(db: Database, batch: Item[]): AiRequest {
   return {
     items: batch.map((item, i) => toMaterial(item, i + 1)),
     official: official.map((item, i) => toMaterial(item, batch.length + i + 1)),
-    topics: listRecentTopics(db, TOPICS_IN_REQUEST).map(({ topic_id, title_ru, summary_ru }) => ({
+    topics: listRecentTopics(db, TOPICS_IN_REQUEST).map(({ topic_id, title_ru, summary_ru, links }) => ({
       topic_id,
       title_ru,
       summary_ru,
+      source_titles: [...new Set(links.map((link) => link.title))].slice(0, TITLES_PER_TOPIC),
     })),
   };
 }
