@@ -70,6 +70,10 @@ function document(context: PageContext, { title, edition, section }: Frame, body
       </style>
     </head>
     <body>
+      <picture class="backdrop">
+        <source srcset="${context.assets}/backdrop-day.webp" media="(prefers-color-scheme: light)" />
+        <img src="${context.assets}/backdrop-night.webp" alt="" width="1536" height="1024" />
+      </picture>
       <a class="skip" href="#content">К новостям</a>
       <header class="masthead">
         <img class="mascots" src="${context.assets}/mascots.webp" alt="Утка в кепке шепчет новости мопсу в очках" width="480" height="480" />
@@ -80,9 +84,11 @@ function document(context: PageContext, { title, edition, section }: Frame, body
         </div>
         ${navigation(context, section)}
       </header>
-      ${context.demo ? html`<p class="demo">Демо-режим: сохранённые данные и готовые выжимки, ключи не нужны.</p>` : null}
-      <main id="content">${body}</main>
-      <footer>Утка носит, мопс сортирует. Выжимки пишет ИИ, сверяйте с оригиналами.</footer>
+      <div class="sheet">
+        ${context.demo ? html`<p class="demo">Демо-режим: сохранённые данные и готовые выжимки, ключи не нужны.</p>` : null}
+        <main id="content">${body}</main>
+        <footer>Утка носит, мопс сортирует. Выжимки пишет ИИ, сверяйте с оригиналами.</footer>
+      </div>
     </body>
   </html>`;
   return `<!doctype html>\n${page.value}\n`;

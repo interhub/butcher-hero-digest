@@ -12,7 +12,7 @@ const MIN_COMMENT_WORDS = 12;
 const COMMENT_PAGES = 4;
 /** Arctic Shift answers 422 or 429 when asked too often. */
 const RETRY_STATUSES = [422, 429, 502, 503];
-const RETRY_PAUSES_MS = [5000, 15_000];
+const RETRY_PAUSES_MS = [5000, 20_000, 60_000];
 
 export interface SubredditConfig {
   name: string;

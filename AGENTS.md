@@ -14,6 +14,7 @@
 - 🔁 `src/pipeline` - collect, analyze, save the issue.
 - 📮 `src/web` - server-rendered pages; `brief.ts` decides the order of cards and how much text the default view keeps.
 - 🎨 `public/style.css` - colour and type tokens, inlined into every page.
+- 🌄 `public/art/backdrop-*.webp` - the scenery behind the page, night for the dark theme and morning for the light one.
 - ⚙️ `config/` - studio channels, game names, source queries.
 
 ## 🚧 Rules

@@ -42,21 +42,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1b1813;
-    --paper-deep: #26221b;
-    --ink: #ede3cf;
-    --muted: #b3aca1;
-    --rule: #867e73;
-    --hairline: #4d483f;
+    /* Twilight plum, taken from the night backdrop. */
+    --paper: #1a1531;
+    --paper-deep: #2a2349;
+    --ink: #f4ecdc;
+    --muted: #beb5cf;
+    --rule: #8d83a8;
+    --hairline: #453b68;
 
     --fact: #1e4a3b;
     --on-fact: #c9f1e0;
-    --opinion: #3b3358;
-    --on-opinion: #e5defa;
-    --bug: #5b2f28;
+    --opinion: #4a3a7c;
+    --on-opinion: #ece5ff;
+    --bug: #66303a;
     --on-bug: #ffd8cf;
-    --said: #3b352a;
-    --on-said: #ede3cf;
+    --said: #39315c;
+    --on-said: #f4ecdc;
   }
 }
 
@@ -65,15 +66,15 @@
 }
 
 html {
+  background: var(--paper);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  max-width: 68rem;
+  max-width: 62rem;
   margin: 0 auto;
-  padding: 16px 20px 40px;
-  background: var(--paper);
+  padding: 0 10px 32px;
   color: var(--ink);
   font: var(--text-m) / 1.55 var(--font);
   overflow-wrap: anywhere;
@@ -181,6 +182,29 @@ mark {
   box-decoration-break: clone;
 }
 
+/* Scenery: stays behind the page while it scrolls. */
+
+.backdrop img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  object-fit: cover;
+  object-position: 75% top;
+}
+
+.sheet {
+  padding: 4px 16px 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 28px 28px 28px 10px;
+  background: var(--paper);
+  background: color-mix(in oklab, var(--paper) 94%, transparent);
+  box-shadow: 0 24px 64px rgb(14 8 34 / 30%);
+}
+
 /* Header */
 
 .masthead {
@@ -188,14 +212,20 @@ mark {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--hairline);
+  padding: clamp(40px, 13vh, 150px) 6px 14px;
+  text-shadow:
+    0 0 3px var(--paper),
+    0 0 14px var(--paper),
+    0 0 28px var(--paper);
 }
 
 .mascots {
   width: 92px;
   height: 92px;
-  border-radius: 24px 24px 24px 6px;
+  border: 4px solid #f7f0e4;
+  border-radius: 20px 20px 20px 6px;
+  box-shadow: 0 10px 28px rgb(14 8 34 / 40%);
+  transform: rotate(-3deg);
 }
 
 .title {
@@ -319,22 +349,47 @@ main {
   border-radius: 24px 24px 24px 6px;
 }
 
+/* A failure is a short notice above the news, not a screen of its own. */
+.scene.trouble {
+  display: flow-root;
+  margin: 0 0 24px;
+  padding: 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--paper-deep);
+  font-size: var(--text-s);
+}
+
 .trouble .art {
-  max-width: 17rem;
+  float: right;
+  width: 64px;
+  height: 64px;
+  margin: 0 0 8px 12px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.trouble h2 {
+  margin-bottom: 4px;
+  font-size: var(--text-m);
+}
+
+.trouble h3 {
+  margin: 0 0 4px;
+  font-size: var(--text-s);
+}
+
+.trouble p {
+  margin-bottom: 4px;
 }
 
 .failed {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.failed li {
-  margin-bottom: 12px;
-}
-
 .failed .badge {
-  display: table;
-  margin-bottom: 4px;
+  margin-right: 4px;
 }
 
 /* Highlights */
@@ -692,6 +747,7 @@ a.source:hover .link-title {
 
 footer {
   margin-top: 28px;
+  padding-bottom: 4px;
   color: var(--muted);
   font-size: var(--text-s);
 }
@@ -723,13 +779,21 @@ footer {
 
 @media (min-width: 780px) {
   body {
-    padding-inline: 32px;
+    padding-inline: 20px;
+  }
+
+  .backdrop img {
+    object-position: center top;
+  }
+
+  .sheet {
+    padding: 8px 32px 24px;
   }
 
   .masthead {
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: 24px;
-    padding-bottom: 16px;
+    padding-bottom: 22px;
   }
 
   .mascots {
@@ -758,14 +822,15 @@ footer {
   }
 
   .trouble .art {
-    max-width: 22rem;
+    width: 96px;
+    height: 96px;
   }
 
   .spread {
     display: grid;
-    grid-template-columns: minmax(0, 17rem) minmax(0, 42rem);
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
     align-items: start;
-    column-gap: 56px;
+    column-gap: 40px;
   }
 
   .highlights {
@@ -782,6 +847,10 @@ footer {
       </style>
     </head>
     <body>
+      <picture class="backdrop">
+        <source srcset="../public/art/backdrop-day.webp" media="(prefers-color-scheme: light)" />
+        <img src="../public/art/backdrop-night.webp" alt="" width="1536" height="1024" />
+      </picture>
       <a class="skip" href="#content">К новостям</a>
       <header class="masthead">
         <img class="mascots" src="../public/art/mascots.webp" alt="Утка в кепке шепчет новости мопсу в очках" width="480" height="480" />
@@ -792,6 +861,7 @@ footer {
         </div>
         
       </header>
+      <div class="sheet">
       <p class="demo">Демо-режим: сохранённые данные и готовые выжимки, ключи не нужны.</p>
       <main id="content">
     <h1 class="visually-hidden">Выпуск за понедельник, 7 декабря 2026 г.</h1>
@@ -1325,5 +1395,6 @@ footer {
   </div></div>
   </main>
       <footer>Утка носит, мопс сортирует. Выжимки пишет ИИ, сверяйте с оригиналами.</footer>
+      </div>
     </body>
   </html>
