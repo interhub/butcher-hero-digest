@@ -20,7 +20,7 @@ const MAX_BODY = 4096;
 
 const SECURITY_HEADERS = {
   'content-security-policy':
-    "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'",
+    "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'",
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
 };
@@ -52,10 +52,10 @@ const sendPage = (response: ServerResponse, status: number, page: string): void 
   send(response, status, 'text/html; charset=utf-8', page, { 'cache-control': 'no-store' });
 
 async function sendArt(response: ServerResponse, name: string): Promise<boolean> {
-  if (!/^[a-z0-9-]+\.(webp|woff2)$/.test(name)) return false;
+  if (!/^[a-z0-9-]+\.webp$/.test(name)) return false;
   const file = await readFile(join(PUBLIC_DIR, 'art', name)).catch(() => null);
   if (!file) return false;
-  send(response, 200, name.endsWith('.woff2') ? 'font/woff2' : 'image/webp', file, { 'cache-control': 'public, max-age=86400' });
+  send(response, 200, 'image/webp', file, { 'cache-control': 'public, max-age=86400' });
   return true;
 }
 

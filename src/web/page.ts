@@ -66,7 +66,7 @@ function document(context: PageContext, { title, edition, section }: Frame, body
       <title>${title} · ${TITLE}</title>
       <link rel="icon" href="${FAVICON}" />
       <style>
-        ${trusted(STYLE.replaceAll('__ASSETS__', context.assets))}
+        ${trusted(STYLE)}
       </style>
     </head>
     <body>

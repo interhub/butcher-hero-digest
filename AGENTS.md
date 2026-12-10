@@ -28,6 +28,6 @@
 | External text is HTML-escaped on every page | `npm test` |
 | A closed card is a title, one sentence of at most 25 words, badges and one link | `npm test` |
 | The default view holds 7 cards, the full view (`?all=1`) keeps every link to an original | `npm test` |
-| No client scripts, no third-party fonts (Noto Serif Display and Manrope are served from public/art), no runtime dependencies | `package.json`, the content security policy in `src/web/app.ts` |
+| No client scripts, no network fonts, no runtime dependencies | `package.json`, the content security policy in `src/web/app.ts` |
 | Text on badges and buttons has contrast 4.5:1 or higher in both themes | compute it when a colour token changes |
 | Keys come only from the environment | `git grep -nE "sk-[A-Za-z0-9_-]{20,}"` returns nothing |
